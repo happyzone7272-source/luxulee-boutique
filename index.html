@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>럭셔Lee 샤넬·디올 부티크</title>
+<style>
+/*
+  Three things this page could be:
+  1) A luxury department-store gift consultation magazine & alabaster counter sheet
+  2) A glossy black vanity tray with velvet lipstick compartments
+  3) A silk-ribboned white camellia hat box opened on a table
+
+  Chosen: #1 — Alabaster marble & champagne gold boutique magazine.
+  Designed to make every tap feel like browsing a curated Chanel & Dior counter:
+  crisp product picks, irresistible one-line hooks, honest sale badges, and instant
+  direct links to Magic Lamp Pro (매직램프로).
+  Ground: warm ivory alabaster (#F8F4EE light / #12100E velvet obsidian dark)
+  with brushed champagne gold (#A8844A light / #D4B47E dark).
+*/
+:root {
+  --bg: #F8F4EE;
+  --surface: #FFFFFF;
+  --surface-soft: #F2ECE2;
+  --ink: #171412;
+  --ink-muted: #665D54;
+  --gold: #A8844A;
+  --gold-soft: #EFE5D3;
+  --rose: #9E3B4A;
+  --rose-soft: #FBEBEF;
+  --line: #E4DACB;
+  --accent-bg: #171412;
+  --accent-ink: #F8F4EE;
+  --shadow: 0 12px 28px rgba(23, 20, 18, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12100E;
+    --surface: #1C1916;
+    --surface-soft: #26221E;
+    --ink: #F6F0E8;
+    --ink-muted: #B8AEA1;
+    --gold: #D4B47E;
+    --gold-soft: #31271A;
+    --rose: #F08A98;
+    --rose-soft: #381C22;
+    --line: #342D26;
+    --accent-bg: #F6F0E8;
+    --accent-ink: #12100E;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 24px; }
+
+/* Header */
+.brand-head {
+  text-align: center;
+  padding: 6px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-en {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 12.5px; letter-spacing: 0.24em;
+  color: var(--gold); font-weight: 600;
+}
+.brand-title {
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-size: 25px; font-weight: 600;
+  margin: 5px 0 4px; letter-spacing: -0.02em;
+}
+.brand-sub { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+
+/* Tabs */
+.tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  margin: 16px 0 18px; background: var(--surface-soft);
+  padding: 5px; border-radius: 14px; border: 1px solid var(--line);
+}
+.tab-btn {
+  appearance: none; border: 0; background: transparent;
+  color: var(--ink-muted); font-family: inherit;
+  font-size: 14px; font-weight: 700; min-height: 46px;
+  border-radius: 10px; cursor: pointer; white-space: nowrap;
+  transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease;
+}
+.tab-btn:active { transform: scale(0.97); }
+.tab-btn.active {
+  background: var(--surface); color: var(--ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+.panel { display: none; animation: fadeIn 0.24s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Filter strips */
+.step-block { margin-bottom: 16px; min-width: 0; }
+.step-label {
+  display: flex; align-items: baseline; gap: 7px;
+  font-size: 14px; font-weight: 700; margin: 0 0 9px;
+}
+.step-num {
+  font-family: "Bodoni Moda", serif;
+  color: var(--gold); font-size: 15px; font-weight: 600;
+}
+.choice-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+@media (max-width: 380px) {
+  .choice-grid { grid-template-columns: 1fr; }
+}
+.chip {
+  appearance: none; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+  border-radius: 13px; padding: 11px 10px; min-height: 50px;
+  text-align: center; font-family: inherit; font-size: 13.5px;
+  font-weight: 600; cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.chip small {
+  display: block; margin-top: 2px; font-size: 11px;
+  font-weight: 400; color: var(--ink-muted);
+}
+.chip:active { transform: scale(0.97); }
+.chip.active { border-color: var(--gold); background: var(--gold-soft); }
+
+.scroll-pills {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px;
+  min-width: 0; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-pills::-webkit-scrollbar { display: none; }
+.pill-btn {
+  flex: 0 0 auto; appearance: none;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-family: inherit; font-size: 13px;
+  font-weight: 600; min-height: 40px; padding: 0 14px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.pill-btn:active { transform: scale(0.96); }
+.pill-btn.active {
+  background: var(--accent-bg); color: var(--accent-ink);
+  border-color: var(--accent-bg);
+}
+
+/* Featured Spotlight */
+.spotlight {
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.spotlight-top {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; margin-bottom: 10px;
+}
+.tag-gold {
+  font-size: 11.5px; font-weight: 700; color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.tag-sale {
+  font-size: 11.5px; font-weight: 700; color: var(--rose);
+  background: var(--rose-soft); padding: 3px 9px; border-radius: 999px;
+}
+.tag-brand {
+  font-size: 11px; font-weight: 700; color: var(--ink-muted);
+  background: var(--surface-soft); padding: 3px 9px; border-radius: 999px;
+}
+
+.result-title {
+  font-family: "Hahmlet", serif;
+  font-size: 20px; font-weight: 600; margin: 0 0 5px;
+  letter-spacing: -0.02em;
+}
+.result-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); }
+
+/* Pouch showcase */
+.pouch-showcase {
+  display: grid; grid-template-columns: 1fr; gap: 12px; margin: 12px 0;
+}
+@media (min-width: 600px) {
+  .pouch-showcase { grid-template-columns: 220px 1fr; align-items: center; }
+}
+.pouch-photo-box {
+  width: 100%; aspect-ratio: 1 / 1; border-radius: 16px;
+  overflow: hidden; border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+.pouch-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pouch-thumbs {
+  display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px;
+  min-width: 0; -webkit-overflow-scrolling: touch;
+}
+.pouch-thumb {
+  flex: 0 0 62px; border: 2px solid transparent; border-radius: 12px;
+  padding: 2px; background: var(--surface-soft); cursor: pointer;
+  text-align: center;
+}
+.pouch-thumb.active { border-color: var(--gold); background: var(--gold-soft); }
+.pouch-thumb img {
+  width: 54px; height: 54px; border-radius: 8px;
+  object-fit: cover; display: block; margin: 0 auto;
+}
+.pouch-thumb span {
+  display: block; font-size: 10.5px; color: var(--ink);
+  margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Catalog cards */
+.catalog-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 18px 2px 10px;
+}
+.catalog-head h3 {
+  font-family: "Hahmlet", serif; font-size: 17px; margin: 0;
+}
+.catalog-count { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+
+.catalog-grid {
+  display: grid; grid-template-columns: 1fr; gap: 11px;
+}
+@media (min-width: 620px) {
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.prod-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 8px 22px rgba(23, 20, 18, 0.05);
+  transition: transform 0.14s ease, border-color 0.16s ease;
+}
+.prod-card:active { transform: scale(0.985); }
+.prod-card.featured { border-color: var(--gold); }
+.prod-thumb {
+  width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+  background: var(--surface-soft); border-bottom: 1px solid var(--line);
+}
+.prod-thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.prod-body {
+  display: flex; flex-direction: column; flex: 1;
+  padding: 14px 15px 15px;
+}
+.prod-badges {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  margin-bottom: 8px;
+}
+.prod-name {
+  font-size: 15.5px; font-weight: 700; margin: 0 0 4px;
+  line-height: 1.38; letter-spacing: -0.01em;
+}
+.prod-hook {
+  font-size: 13px; color: var(--ink-muted); margin: 0 0 12px;
+  line-height: 1.45;
+}
+.prod-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: auto; padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.price-box { display: flex; flex-direction: column; }
+.price-orig {
+  font-size: 11.5px; color: var(--ink-muted);
+  text-decoration: line-through; line-height: 1.2;
+}
+.price-now { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+
+/* Lip shade cards */
+.shade-card {
+  display: flex; align-items: center; gap: 14px; padding: 14px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); margin-bottom: 10px;
+}
+.shade-card.primary { border-color: var(--gold); background: var(--gold-soft); }
+.swatch {
+  flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.18), 0 4px 10px rgba(0,0,0,0.1);
+}
+.shade-info { flex: 1; min-width: 0; }
+.shade-badge { font-size: 11px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+.shade-name { font-size: 15.5px; font-weight: 700; margin: 0; }
+.shade-note { font-size: 12.5px; color: var(--ink-muted); margin: 2px 0 8px; }
+
+/* Buttons */
+.btn-primary, .btn-ghost, .btn-sm {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px; font-family: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btn-primary {
+  min-height: 48px; padding: 0 16px; font-size: 14.5px; flex: 1;
+  background: var(--accent-bg); color: var(--accent-ink);
+  border: 1px solid var(--accent-bg);
+}
+.btn-ghost {
+  min-height: 46px; padding: 0 14px; font-size: 13.5px; flex: 1;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-sm {
+  min-height: 42px; padding: 0 14px; font-size: 13px; white-space: nowrap;
+  background: var(--accent-bg); color: var(--accent-ink);
+}
+.btn-primary:active, .btn-ghost:active, .btn-sm:active { transform: scale(0.96); }
+.buy-row { display: flex; gap: 8px; }
+
+.gift-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.meta-pill {
+  font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-soft); color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.foot-note {
+  margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-muted); text-align: center;
+}
+.foot-note a { color: var(--gold); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand-head">
+    <div class="brand-en">LUXULEE BOUTIQUE</div>
+    <h1 class="brand-title">샤넬 · 디올 선물 부티크</h1>
+    <p class="brand-sub">국내백화점 정품 · 선물포장까지 한 번에 고르는 뷰티 셀렉션</p>
+  </header>
+
+  <nav class="tabs" aria-label="부티크 메뉴">
+    <button type="button" class="tab-btn active" id="tab-lip" data-tab="lip">샤넬 립</button>
+    <button type="button" class="tab-btn" id="tab-dior" data-tab="dior">디올 라인</button>
+    <button type="button" class="tab-btn" id="tab-gift" data-tab="gift">선물 세트</button>
+  </nav>
+
+  <!-- TAB 1: CURATED BEST GIFT SETS (now 3rd tab) -->
+  <section class="panel" id="panel-gift" aria-labelledby="tab-gift">
+    <div class="spotlight">
+      <div class="spotlight-top">
+        <span class="tag-gold">SIGNATURE PICK</span>
+        <span class="meta-pill">파우치 7종 직접 비교</span>
+      </div>
+      <h2 class="result-title">루쥬 코코 밤 + 글로스 + 파우치 세트</h2>
+      <p class="result-desc">립밤 3색 × 글로스 10색 × 파우치 7종, 받는 분 취향 그대로 고르는 대표 선물세트예요.</p>
+      <div id="pouch-widget"></div>
+    </div>
+
+    <div class="catalog-head">
+      <h3>가장 많이 찾는 선물 베스트</h3>
+      <span class="catalog-count">핵심 5종</span>
+    </div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+
+    <div class="buy-row" style="margin-top:16px;">
+      <a class="btn-primary" href="https://smartstore.naver.com/itemhotdeal" target="_blank" rel="noopener">스토어에서 전체 상품 더 보기 →</a>
+    </div>
+  </section>
+
+  <!-- TAB 2: CHANEL LIP MATCH (default 1st tab) -->
+  <section class="panel active" id="panel-lip" aria-labelledby="tab-lip">
+    <div class="step-block">
+      <div class="step-label"><span class="step-num">01</span> 평소 피부 톤은 어느 쪽인가요?</div>
+      <div class="choice-grid" id="tone-choices">
+        <button type="button" class="chip" data-tone="warm">웜톤<small>골드·피치·코랄</small></button>
+        <button type="button" class="chip" data-tone="cool">쿨톤<small>실버·핑크·로즈</small></button>
+        <button type="button" class="chip active" data-tone="neutral">잘 모르겠어요<small>무난한 뉴트럴</small></button>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-label"><span class="step-num">02</span> 원하는 분위기는요?</div>
+      <div class="choice-grid" id="mood-choices">
+        <button type="button" class="chip active" data-mood="daily">청순 데일리<small>출근·꾸안꾸</small></button>
+        <button type="button" class="chip" data-mood="bright">화사 생기<small>데이트·사진</small></button>
+        <button type="button" class="chip" data-mood="point">우아 포인트<small>연말·모임</small></button>
+      </div>
+    </div>
+
+    <div class="spotlight" id="lip-result"></div>
+  </section>
+
+  <!-- TAB 3: DIOR COLLECTION -->
+  <section class="panel" id="panel-dior" aria-labelledby="tab-dior">
+    <div class="catalog-head" style="margin-top:4px;">
+      <h3>디올 선물 세트 추천</h3>
+      <span class="catalog-count">립글로우 · 르 밤 · 향수</span>
+    </div>
+    <div class="catalog-grid" id="dior-grid"></div>
+
+    <div class="buy-row" style="margin-top:16px;">
+      <a class="btn-primary" href="https://smartstore.naver.com/itemhotdeal" target="_blank" rel="noopener">디올·향수 전체 상품 더 보기 →</a>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    2026.12.26 기준 매직램프로 판매 중 상품과 실판매가예요. 재고·할인은 실시간으로 달라질 수 있어요.<br>
+    <a href="https://smartstore.naver.com/itemhotdeal" target="_blank" rel="noopener">매직램프로 스마트스토어 전체 보기 →</a>
+  </footer>
+</div>
+
+<script>
+const POUCHES = [
+  { id: "camellia", name: "화이트 까멜리아", short: "화이트까멜", img: "pouch-camellia.jpg", vibe: "청순·로맨틱, 여자친구 선물 1순위" },
+  { id: "coco", name: "코코 마드모아젤 화이트", short: "코코화이트", img: "pouch-coco.jpg", vibe: "골드 로고 포인트, 우아하고 화사한 무드" },
+  { id: "lavender", name: "연보라 까멜리아", short: "연보라", img: "pouch-lavender.jpg", vibe: "부드러운 라벤더, 센스 있는 선물" },
+  { id: "tweed", name: "네이비 원형 트위드", short: "네이비트위드", img: "pouch-tweed.jpg", vibe: "클래식 트위드, 엄마·선생님 선물 추천" },
+  { id: "lesbeiges", name: "레 베쥬 스퀘어 캔버스", short: "레베쥬", img: "pouch-lesbeiges.jpg", vibe: "깔끔한 캔버스, 여행·데일리 실용성 최고" },
+  { id: "knit", name: "레 조 드 샤넬 니트", short: "니트파우치", img: "pouch-knit.jpg", vibe: "포근한 겨울 감성, 나에게 주는 소장 템" },
+  { id: "whiteflat", name: "화이트 플랫(비닐포장)", short: "화이트플랫", img: "pouch-whiteflat.jpg", vibe: "가볍고 심플한 150,450원 기본 구성" }
+];
+
+const SET_URL = "https://smartstore.naver.com/itemhotdeal/products/13977426818";
+const OPTION_DUO_URL = "https://smartstore.naver.com/itemhotdeal/products/13852580219";
+
+const PRODUCTS = [
+  // Featured sets & hand creams
+  {
+    id: "13977426818", brand: "CHANEL", cats: ["set"], price: 150450, orig: 150450, disc: "",
+    name: "루쥬 코코 밤 + 글로스 + 파우치 7종 세트",
+    hook: "립밤·글로스·파우치까지 취향대로 조합! 실패 없는 베스트 선물세트",
+    featured: true, badge: "BEST"
+  },
+  {
+    id: "13959169462", brand: "CHANEL", cats: ["set"], price: 118000, orig: 118000, disc: "",
+    name: "루쥬 코코 밤 + N1 립 앤 치크 밤 세트",
+    hook: "입술과 볼에 맑은 혈색 한 번에! 호불호 적은 홀리데이 선물포장",
+    featured: true, badge: "인기"
+  },
+  {
+    id: "13953910813", brand: "CHANEL", cats: ["set"], price: 199000, orig: 199000, disc: "",
+    name: "루쥬 코코 립글로스 2026 홀리데이 3종 (101251)",
+    hook: "니트 파우치에 한정 817 아우라 포함! 꺼내는 순간 반응 터지는 3종",
+    featured: true, badge: "한정판"
+  },
+  {
+    id: "13945977807", brand: "CHANEL", cats: ["set", "sale"], price: 169200, orig: 188000, disc: "10%",
+    name: "루쥬 코코 이드라 글로스 2종 파우치 세트",
+    hook: "유리알 광택 글로스 2종에 파우치까지 한 번에 담은 데일리 럭셔리",
+    featured: true, badge: "파우치 포함"
+  },
+  {
+    id: "13928589426", brand: "CHANEL", cats: ["hand", "sale"], price: 124800, orig: 160000, disc: "22%",
+    name: "라 크렘 망 핸드크림 홀리데이 한정판",
+    hook: "손끝에서 퍼지는 은은한 샤넬 향! 가장 많이 찾는 국민 고급 핸드크림",
+    featured: true, badge: "22% 특가"
+  },
+  {
+    id: "13300522235", brand: "CHANEL", cats: ["hand", "sale"], price: 152280, orig: 169200, disc: "10%",
+    name: "라 크렘 망 핸드크림 데님 파우치 한정판",
+    hook: "소장 가치 확실한 데님 파우치 에디션, 겨울 선물로 센스 만점",
+    featured: false, badge: "한정 에디션"
+  },
+  // Dior gifts & beauty
+  {
+    id: "13962799748", brand: "DIOR", cats: ["set", "dior"], price: 269000, orig: 269000, disc: "",
+    name: "미스 디올 뷰티 리추얼 세트",
+    hook: "블루밍 부케 50ml + 립 글로우 001 + 글리터 리본 파우치 올인원",
+    featured: true, badge: "DIOR BEST"
+  },
+  {
+    id: "13965204006", brand: "DIOR", cats: ["set", "dior", "hand"], price: 159000, orig: 159000, disc: "",
+    name: "디올 르 밤 & 립 맥시마이저 리본 파우치 세트",
+    hook: "매일 쓰는 멀티 보습 크림과 립 맥시마이저, 실용성 최고 선물",
+    featured: false, badge: "리본 파우치"
+  },
+  {
+    id: "13922165226", brand: "DIOR", cats: ["set", "dior"], price: 140000, orig: 140000, disc: "",
+    name: "디올 내추럴 글로우 리본 파우치 세트",
+    hook: "립 글로우 + 립 맥시마이저 조합, 부담 없이 감동 주는 14만 원대",
+    featured: false, badge: "파우치 포함"
+  },
+  {
+    id: "13942373886", brand: "DIOR", cats: ["dior", "beauty"], price: 179900, orig: 179900, disc: "",
+    name: "디올 어딕트 립스틱·쿠션 케이스 핑크 보우 세트",
+    hook: "가방에서 꺼낼 때마다 시선 집중, 러블리한 핑크 보우 케이스 2종",
+    featured: false, badge: "리본 에디션"
+  },
+  // Chanel beauty & goods
+  {
+    id: "13964450323", brand: "CHANEL", cats: ["beauty", "sale"], price: 94900, orig: 119000, disc: "20%",
+    name: "레 사인 드 샤넬 998 피치 뤼미에르 블러셔",
+    hook: "볼에 복숭아 빛 맑은 광채! 한정판 각인까지 예쁜 10만 원 이하 선물",
+    featured: false, badge: "20% 특가"
+  },
+  {
+    id: "13959218525", brand: "CHANEL", cats: ["beauty"], price: 45000, orig: 45000, disc: "",
+    name: "샤넬 까멜리아 화이트 니트 파우치",
+    hook: "부담 없는 가격에 샤넬 감성 그대로! 가벼운 감사·답례 선물 추천",
+    featured: false, badge: "5만원 이하"
+  },
+  {
+    id: "13941343382", brand: "CHANEL", cats: ["beauty"], price: 72000, orig: 72000, disc: "",
+    name: "N1 레드 까멜리아 립 앤 치크 밤",
+    hook: "입술·볼 멀티로 쓰는 생기 밤, 파우치 속 데일리 필수템",
+    featured: false, badge: "베스트"
+  },
+  {
+    id: "13947272543", brand: "CHANEL", cats: ["beauty"], price: 97000, orig: 97000, disc: "",
+    name: "레 베쥬 오 드 블러셔 15ml",
+    hook: "수분 머금은 듯 맑게 스미는 고급스러운 수채화 발색",
+    featured: false, badge: "데일리"
+  },
+  {
+    id: "9273977785", brand: "CHANEL", cats: ["beauty", "sale"], price: 52500, orig: 70000, disc: "25%",
+    name: "미러 더블 화세트 휴대용 손거울 블랙",
+    hook: "꺼낼 때마다 기분 좋은 클래식 블랙 거울, 선물 성공률 100%",
+    featured: false, badge: "25% 특가"
+  },
+  {
+    id: "13863652073", brand: "CHANEL", cats: ["beauty", "sale"], price: 118560, orig: 152000, disc: "22%",
+    name: "코코마드모아젤 새장 향수 키링 참 한정판",
+    hook: "백꾸 포인트로 딱! 희소성 높은 한정판 샤넬 키링 참",
+    featured: false, badge: "22% 특가"
+  },
+  {
+    id: "13946787087", brand: "CHANEL", cats: ["beauty"], price: 189000, orig: 189000, disc: "",
+    name: "레 뇌프 옹브르 아이섀도우 9구 587",
+    hook: "데일리부터 연말 스모키까지 끝내는 9구 럭셔리 팔레트",
+    featured: false, badge: "9구 팔레트"
+  },
+  {
+    id: "8847778956", brand: "CHANEL", cats: ["beauty", "sale"], price: 174660, orig: 213000, disc: "18%",
+    name: "샤넬 거울 코드컬러·네일파일 한정판",
+    hook: "다시 구하기 힘든 리미티드 컬러 소장템, 센스 있는 기념 선물",
+    featured: false, badge: "18% 특가"
+  },
+  {
+    id: "13948195069", brand: "CHANEL", cats: ["beauty"], price: 238000, orig: 238000, disc: "",
+    name: "N5 스테리 코코 마드모아젤 쉬머링 바디오일 250ml",
+    hook: "은은한 골드 펄과 우아한 잔향, 특별한 날을 위한 바디 오일",
+    featured: false, badge: "한정판"
+  },
+  {
+    id: "13942207987", brand: "CHANEL", cats: ["beauty"], price: 215000, orig: 215000, disc: "",
+    name: "코코 마드모아젤 크러쉬 압솔뤼 오 드 빠르펭",
+    hook: "사랑스럽고 세련된 잔향으로 존재감을 남기는 시그니처 향수",
+    featured: false, badge: "향수"
+  },
+  {
+    id: "13940497182", brand: "CHANEL", cats: ["beauty"], price: 365000, orig: 365000, disc: "",
+    name: "샤넬 홀리데이 오 드 빠르펭 펄스 스프레이",
+    hook: "연말·기념일 주인공을 위한 하이엔드 한정판 향수 기프트",
+    featured: false, badge: "프리미엄"
+  },
+  // More Dior makeup & perfumes
+  {
+    id: "13956242785", brand: "DIOR", cats: ["dior", "beauty"], price: 124000, orig: 124000, disc: "",
+    name: "디올쇼 5 꿀뢰르 네잎클로버 컬렉션 (942·883)",
+    hook: "행운을 담은 네잎클로버 각인, 데일리·포인트 다 되는 5구 팔레트",
+    featured: false, badge: "컬렉션"
+  },
+  {
+    id: "13938585604", brand: "DIOR", cats: ["dior", "beauty"], price: 164000, orig: 164000, disc: "",
+    name: "디올 포에버 글로우 루미나이저 029 프로즌 메달리옹",
+    hook: "피부에 투명한 빛을 얹어 주는 홀리데이 한정 하이라이터",
+    featured: false, badge: "한정판"
+  },
+  {
+    id: "13961183968", brand: "DIOR", cats: ["dior"], price: 79000, orig: 79000, disc: "",
+    name: "미스 디올 블루밍 부케 롤러-펄 20ml",
+    hook: "파우치에 쏙! 가볍게 선물하기 좋은 첫 미스 디올 향수",
+    featured: false, badge: "롤러-펄"
+  },
+  {
+    id: "13961150434", brand: "DIOR", cats: ["dior"], price: 99000, orig: 99000, disc: "",
+    name: "미스 디올 블루밍 부케 EDT 30ml",
+    hook: "호불호 거의 없는 국민 플로럴 향수, 10만 원 미만 완벽 선물",
+    featured: false, badge: "베스트"
+  },
+  {
+    id: "13961159556", brand: "DIOR", cats: ["dior"], price: 171000, orig: 171000, disc: "",
+    name: "미스 디올 블루밍 부케 EDT 50ml",
+    hook: "매일 뿌려도 질리지 않는 가장 사랑받는 블루밍 부케 본품 사이즈",
+    featured: false, badge: "50ml"
+  },
+  {
+    id: "13961235893", brand: "DIOR", cats: ["dior"], price: 94000, orig: 94000, disc: "",
+    name: "미스 디올 오 드 퍼퓸 롤러-펄 20ml",
+    hook: "휴대하며 톡톡, 하루 종일 은은한 로즈 잔향을 챙겨 보세요",
+    featured: false, badge: "롤러-펄"
+  },
+  {
+    id: "13961208872", brand: "DIOR", cats: ["dior"], price: 128000, orig: 128000, disc: "",
+    name: "미스 디올 오 드 퍼퓸 30ml",
+    hook: "달콤하고 우아한 플로럴 부케, 기념일 선물로 실패 없는 선택",
+    featured: false, badge: "EDP 30ml"
+  },
+  {
+    id: "13961217979", brand: "DIOR", cats: ["dior"], price: 212000, orig: 212000, disc: "",
+    name: "미스 디올 오 드 퍼퓸 50ml",
+    hook: "오래 남는 포근한 잔향, 특별한 날을 위한 정석 향수 기프트",
+    featured: false, badge: "EDP 50ml"
+  },
+  {
+    id: "13961280848", brand: "DIOR", cats: ["dior"], price: 99000, orig: 99000, disc: "",
+    name: "미스 디올 퍼퓸 롤러-펄 20ml",
+    hook: "깊고 매혹적인 잔향을 휴대용으로 즐기는 센스 만점 아이템",
+    featured: false, badge: "퍼퓸"
+  },
+  {
+    id: "13961246349", brand: "DIOR", cats: ["dior"], price: 139000, orig: 139000, disc: "",
+    name: "미스 디올 퍼퓸 35ml",
+    hook: "더 깊어진 프루티 플로럴, 존재감 있는 향을 좋아하시는 분께",
+    featured: false, badge: "35ml"
+  },
+  {
+    id: "13961257748", brand: "DIOR", cats: ["dior"], price: 218000, orig: 218000, disc: "",
+    name: "미스 디올 퍼퓸 50ml",
+    hook: "우아하고 진한 여운으로 오래 기억되는 하이엔드 향수 선물",
+    featured: false, badge: "50ml"
+  }
+];
+
+const SHADES = {
+  "156": { code: "156", name: "댄스", price: "85,800원", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
+  "69":  { code: "69",  name: "텐더 베이지", price: "88,000원", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
+  "148": { code: "148", name: "필", price: "91,300원", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
+  "186": { code: "186", name: "핑크 누드", price: "99,000원", color: "#C6888A", note: "누구에게나 무난하게 어울리는 호불호 제로 핑크 누드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756052" },
+  "174": { code: "174", name: "엔들리스 핑크", price: "113,900원", color: "#CC6A82", note: "선물 만족도 높은 화사하고 세련된 로즈 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756055" },
+  "192": { code: "192", name: "코랄핑크", price: "104,500원", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
+  "176": { code: "176", name: "버닝 레드", price: "82,500원", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" },
+  "144": { code: "144", name: "무브", price: "140,000원", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" }
+};
+
+const LIP_REC = {
+  warm: {
+    daily:  { title: "웜톤 청순 데일리 조합", desc: "부담 없는 베이지와 내추럴 누드 톤으로 출근룩·꾸안꾸에 찰떡이에요.", picks: ["69", "186", "148"] },
+    bright: { title: "웜톤 화사 생기 조합", desc: "피부 톤을 맑게 밝혀 주는 코랄·코랄핑크 계열이 가장 잘 어울려요.", picks: ["148", "192", "69"] },
+    point:  { title: "웜톤 우아 포인트 조합", desc: "클래식 레드와 깊이 있는 로즈로 모임·연말 룩을 완성해 보세요.", picks: ["176", "144", "148"] }
+  },
+  cool: {
+    daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "186", "174"] },
+    bright: { title: "쿨톤 화사 생기 조합", desc: "쿨톤 베스트 로즈 핑크로 사진이 화사하게 살아나요.", picks: ["174", "156", "192"] },
+    point:  { title: "쿨톤 우아 포인트 조합", desc: "깊은 로즈 우드와 레드 포인트로 고급스러운 무드를 연출해 보세요.", picks: ["144", "176", "174"] }
+  },
+  neutral: {
+    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 베스트셀러 조합이에요.", picks: ["186", "156", "69"] },
+    bright: { title: "누구에게나 화사한 생기", desc: "웜·쿨 경계 없이 피부를 화사하게 받쳐 주는 인기 컬러예요.", picks: ["174", "148", "192"] },
+    point:  { title: "분위기 있는 포인트 조합", desc: "단아하면서도 확실한 존재감을 주는 로즈·레드 구성이에요.", picks: ["144", "176", "174"] }
+  }
+};
+
+const state = {
+  tab: localStorage.getItem("lux_tab") || "lip",
+  cat: localStorage.getItem("lux_cat") || "all",
+  bfilter: localStorage.getItem("lux_bfilter") || "all",
+  pouch: localStorage.getItem("lux_pouch") || "camellia",
+  tone: localStorage.getItem("lux_tone") || "neutral",
+  mood: localStorage.getItem("lux_mood") || "daily"
+};
+
+function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
+
+function prodCardHtml(p) {
+  const url = `https://smartstore.naver.com/itemhotdeal/products/${p.id}`;
+  const saleBadge = p.disc ? `<span class="tag-sale">${p.disc} 할인</span>` : "";
+  const badge = p.badge ? `<span class="tag-gold">${p.badge}</span>` : "";
+  const origHtml = p.orig > p.price ? `<span class="price-orig">${fmt(p.orig)}</span>` : "";
+  const priceText = p.id === "13977426818" ? "150,450원~" : fmt(p.price);
+  const thumbSrc = p.thumb || `thumb-${p.id}.jpg`;
+  return `
+    <article class="prod-card ${p.featured ? "featured" : ""}">
+      <div class="prod-thumb"><img src="${thumbSrc}" alt="${p.name}" loading="lazy"></div>
+      <div class="prod-body">
+        <div>
+          <div class="prod-badges">
+            <span class="tag-brand">${p.brand}</span>
+            ${saleBadge}
+            ${badge}
+          </div>
+          <h4 class="prod-name">${p.name}</h4>
+          <p class="prod-hook">${p.hook}</p>
+        </div>
+        <div class="prod-bottom">
+          <div class="price-box">
+            ${origHtml}
+            <span class="price-now">${priceText}</span>
+          </div>
+          <a class="btn-sm" href="${url}" target="_blank" rel="noopener">보러 가기 →</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderTabs() {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === state.tab);
+  });
+  ["gift", "lip", "dior"].forEach(k => {
+    document.getElementById(`panel-${k}`).classList.toggle("active", state.tab === k);
+  });
+}
+
+function renderPouchWidget() {
+  const p = POUCHES.find(x => x.id === state.pouch) || POUCHES[0];
+  const thumbs = POUCHES.map(item => `
+    <button type="button" class="pouch-thumb ${item.id === p.id ? "active" : ""}" data-pouch="${item.id}">
+      <img src="${item.img}" alt="${item.name}">
+      <span>${item.short}</span>
+    </button>`).join("");
+
+  document.getElementById("pouch-widget").innerHTML = `
+    <div class="pouch-showcase">
+      <div class="pouch-photo-box"><img src="${p.img}" alt="${p.name}"></div>
+      <div>
+        <div class="shade-badge">선택한 파우치</div>
+        <p class="shade-name" style="font-size:18px;margin-bottom:4px;">${p.name}</p>
+        <p class="shade-note" style="font-size:13.5px;margin-bottom:10px;">${p.vibe}</p>
+        <div class="gift-meta">
+          <span class="meta-pill">150,450원~</span>
+          <span class="meta-pill">홀리데이 포장 +5,000원</span>
+        </div>
+        <div class="buy-row">
+          <a class="btn-primary" href="${SET_URL}" target="_blank" rel="noopener">이 구성으로 구매하기 →</a>
+        </div>
+      </div>
+    </div>
+    <div class="pouch-thumbs" aria-label="파우치 7종 미리보기">${thumbs}</div>
+  `;
+
+  document.querySelectorAll("[data-pouch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.pouch = btn.dataset.pouch;
+      localStorage.setItem("lux_pouch", state.pouch);
+      renderPouchWidget();
+    });
+  });
+}
+
+const GIFT_BEST = [
+  {
+    id: "13928589426", brand: "CHANEL", price: 124800, orig: 160000, disc: "22%",
+    name: "라 크렘 망 핸드크림 홀리데이 한정판",
+    hook: "손끝에서 퍼지는 은은한 샤넬 향! 가장 많이 찾는 고급 핸드크림",
+    featured: true, badge: "22% 특가"
+  },
+  {
+    id: "13953910813", brand: "CHANEL", price: 199000, orig: 199000, disc: "",
+    name: "루쥬 코코 립글로스 2026 홀리데이 3종 (101251)",
+    hook: "니트 파우치에 한정 817 아우라 포함! 꺼내는 순간 반응 터지는 3종",
+    featured: true, badge: "한정판"
+  },
+  {
+    id: "13945977807", brand: "CHANEL", price: 169200, orig: 188000, disc: "10%",
+    name: "루쥬 코코 이드라 글로스 2종 파우치 세트",
+    hook: "유리알 광택 글로스 2종에 파우치까지 한 번에 담은 데일리 럭셔리",
+    featured: false, badge: "10% 특가"
+  },
+  {
+    id: "13959169462", brand: "CHANEL", price: 118000, orig: 118000, disc: "",
+    name: "루쥬 코코 밤 + N1 립 앤 치크 밤 세트",
+    hook: "입술과 볼에 맑은 혈색 한 번에! 호불호 적은 홀리데이 선물포장",
+    featured: false, badge: "인기"
+  },
+  {
+    id: "13300522235", brand: "CHANEL", price: 152280, orig: 169200, disc: "10%",
+    name: "라 크렘 망 핸드크림 데님 파우치 한정판",
+    hook: "소장 가치 확실한 데님 파우치 에디션, 겨울 선물로 센스 만점",
+    featured: false, badge: "한정 에디션"
+  }
+];
+
+const DIOR_BEST = [
+  {
+    id: "13922165226", brand: "DIOR", price: 140000, orig: 140000, disc: "",
+    name: "디올 내추럴 글로우 리본 파우치 세트",
+    hook: "립 글로우 + 립 맥시마이저 조합, 부담 없이 감동 주는 14만 원대",
+    featured: true, badge: "립글로우 세트"
+  },
+  {
+    id: "13965204006", brand: "DIOR", price: 159000, orig: 159000, disc: "",
+    name: "디올 르 밤 & 립 맥시마이저 리본 파우치 세트",
+    hook: "매일 쓰는 멀티 보습 크림과 립 맥시마이저, 실용성 최고 선물",
+    featured: true, badge: "르 밤 세트"
+  },
+  {
+    id: "13962799748", brand: "DIOR", price: 269000, orig: 269000, disc: "",
+    name: "미스 디올 뷰티 리추얼 향수 세트",
+    hook: "블루밍 부케 50ml + 립 글로우 001 + 글리터 리본 파우치 올인원",
+    featured: true, badge: "향수 세트", thumb: "dior-ritual.jpg"
+  },
+  {
+    id: "13956242785", brand: "DIOR", price: 124000, orig: 124000, disc: "",
+    name: "디올쇼 5 꿀뢰르 네잎클로버 컬렉션 (942·883)",
+    hook: "행운을 담은 네잎클로버 각인, 데일리·포인트 다 되는 5구 팔레트",
+    featured: false, badge: "컬렉션"
+  }
+];
+
+function renderCatalog() {
+  document.getElementById("catalog-grid").innerHTML = GIFT_BEST.map(prodCardHtml).join("");
+}
+
+function renderLip() {
+  document.querySelectorAll("[data-tone]").forEach(el => el.classList.toggle("active", el.dataset.tone === state.tone));
+  document.querySelectorAll("[data-mood]").forEach(el => el.classList.toggle("active", el.dataset.mood === state.mood));
+
+  const rec = LIP_REC[state.tone][state.mood];
+  const cards = rec.picks.map((code, idx) => {
+    const s = SHADES[code];
+    return `
+      <div class="shade-card ${idx === 0 ? "primary" : ""}">
+        <div class="swatch" style="background:${s.color}"></div>
+        <div class="shade-info">
+          <div class="shade-badge">${idx === 0 ? "1위 추천" : `${idx + 1}순위 추천`}</div>
+          <p class="shade-name">샤넬 루쥬 듀오 ${s.code} ${s.name}</p>
+          <p class="shade-note">${s.note}</p>
+          <div class="buy-row">
+            <a class="btn-primary" href="${s.url}" target="_blank" rel="noopener">${s.price} · 보러 가기 →</a>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("lip-result").innerHTML = `
+    <div class="spotlight-top">
+      <span class="tag-gold">MATCH RESULT</span>
+      <span class="meta-pill">판매 중 인기 컬러</span>
+    </div>
+    <h2 class="result-title">${rec.title}</h2>
+    <p class="result-desc">${rec.desc}</p>
+    ${cards}
+    <div class="buy-row" style="margin-top:12px;">
+      <a class="btn-ghost" href="${OPTION_DUO_URL}" target="_blank" rel="noopener">전 컬러 한 번에 비교하기 →</a>
+    </div>
+  `;
+}
+
+function renderDior() {
+  document.getElementById("dior-grid").innerHTML = DIOR_BEST.map(prodCardHtml).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.tab = btn.dataset.tab;
+    localStorage.setItem("lux_tab", state.tab);
+    renderTabs();
+  });
+});
+document.querySelectorAll("[data-cat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.cat = btn.dataset.cat;
+    localStorage.setItem("lux_cat", state.cat);
+    renderCatalog();
+  });
+});
+document.querySelectorAll("[data-bfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.bfilter = btn.dataset.bfilter;
+    localStorage.setItem("lux_bfilter", state.bfilter);
+    renderCatalog();
+  });
+});
+document.querySelectorAll("[data-tone]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.tone = btn.dataset.tone;
+    localStorage.setItem("lux_tone", state.tone);
+    renderLip();
+  });
+});
+document.querySelectorAll("[data-mood]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.mood = btn.dataset.mood;
+    localStorage.setItem("lux_mood", state.mood);
+    renderLip();
+  });
+});
+
+renderTabs();
+renderPouchWidget();
+renderCatalog();
+renderLip();
+renderDior();
+</script>
+</body>
+</html>
