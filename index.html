@@ -333,6 +333,13 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   background: var(--rose-soft); padding: 2px 8px; border-radius: 999px;
   letter-spacing: 0;
 }
+.badge-restock {
+  display: inline-block; vertical-align: middle; margin-left: 4px;
+  font-size: 10.5px; font-weight: 700; color: var(--gold);
+  background: var(--gold-soft); padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--gold);
+  letter-spacing: 0; white-space: nowrap;
+}
 .shade-note { font-size: 12.5px; color: var(--ink-muted); margin: 2px 0 8px; }
 
 /* Buttons */
@@ -445,8 +452,8 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 
     <div class="catalog-head">
       <div class="catalog-title">
-        <h3>샤넬 립 듀오 라인업 11컬러</h3>
-        <span class="catalog-badge">공홈 12색상 중 11종 보유</span>
+        <h3>샤넬 립 듀오 라인업 12컬러</h3>
+        <span class="catalog-badge">공홈 12색상 전 컬러 완비</span>
       </div>
       <span class="catalog-count">전 컬러 재고 보기</span>
     </div>
@@ -493,27 +500,28 @@ const SHADES = {
   "69":  { code: "69",  name: "텐더 베이지", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
   "144": { code: "144", name: "무브", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" },
   "192": { code: "192", name: "코랄핑크", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
+  "160": { code: "160", name: "트위스트", color: "#AD5C5A", note: "샤넬 공식 컬러톤 핑크 누드, 저채도 로즈 베이지가 감도는 차분한 누드", badge: "재입고 · 소량 보유", url: "https://smartstore.naver.com/itemhotdeal/products/13890092172" },
   "156": { code: "156", name: "댄스", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
   "148": { code: "148", name: "필", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
   "47":  { code: "47",  name: "대어링 레드", color: "#B0242D", note: "당당한 존재감의 클래식 레드, 연말·모임 포인트", url: "https://smartstore.naver.com/itemhotdeal/products/13942410028" },
   "176": { code: "176", name: "버닝 레드", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" },
   "152": { code: "152", name: "쉐이크", color: "#A8543A", note: "따뜻한 브라운 빛이 감도는 시에나 레드, 차분하고 깊이 있는 포인트", url: "https://smartstore.naver.com/itemhotdeal/products/13940931790" }
 };
-const SHADE_ORDER = ["174", "186", "40", "69", "144", "192", "156", "148", "47", "176", "152"];
+const SHADE_ORDER = ["174", "186", "40", "69", "144", "192", "160", "156", "148", "47", "176", "152"];
 
 const LIP_REC = {
   warm: {
-    daily:  { title: "웜톤 청순 데일리 조합", desc: "부담 없는 베이지와 내추럴 누드 톤으로 출근룩·꾸안꾸에 찰떡이에요.", picks: ["69", "186", "148"] },
+    daily:  { title: "웜톤 청순 데일리 조합", desc: "부담 없는 베이지와 내추럴 누드 톤으로 출근룩·꾸안꾸에 찰떡이에요.", picks: ["69", "186", "160"] },
     bright: { title: "웜톤 화사 생기 조합", desc: "피부 톤을 맑게 밝혀 주는 코랄·코랄핑크 계열이 가장 잘 어울려요.", picks: ["148", "192", "69"] },
     point:  { title: "웜톤 우아 포인트 조합", desc: "당당한 대어링 레드와 따뜻한 시에나 레드, 클래식 버닝 레드로 모임·연말 룩을 완성해 보세요.", picks: ["47", "152", "176"] }
   },
   cool: {
-    daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "40", "186"] },
+    daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "40", "160"] },
     bright: { title: "쿨톤 화사 생기 조합", desc: "화사한 로즈 핑크로 사진이 생기 있게 살아나요.", picks: ["174", "156", "192"] },
     point:  { title: "쿨톤 우아 포인트 조합", desc: "깊은 로즈 우드와 대어링·버닝 레드 포인트로 고급스러운 무드를 연출해 보세요.", picks: ["144", "47", "176"] }
   },
   neutral: {
-    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 무난한 조합이에요.", picks: ["186", "69", "40"] },
+    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 무난한 조합이에요.", picks: ["186", "69", "160"] },
     bright: { title: "누구에게나 화사한 생기", desc: "웜·쿨 경계 없이 피부를 화사하게 받쳐 주는 컬러예요.", picks: ["174", "148", "192"] },
     point:  { title: "분위기 있는 포인트 조합", desc: "대어링 레드와 시에나 레드, 깊은 로즈 우드로 단아하면서도 확실한 연말 포인트를 주는 조합이에요.", picks: ["47", "152", "144"] }
   }
@@ -673,7 +681,7 @@ function renderLip() {
         <div class="swatch" style="background:${s.color}"></div>
         <div class="shade-info">
           <div class="shade-badge">${idx === 0 ? "베스트 매치" : "추천 매치"}</div>
-          <p class="shade-name">샤넬 루쥬 듀오 ${s.code} ${s.name}${s.code === "174" ? ` <span class="rank-top">주문율 TOP</span>` : ""}</p>
+          <p class="shade-name">샤넬 루쥬 듀오 ${s.code} ${s.name}${s.code === "174" ? ` <span class="rank-top">주문율 TOP</span>` : ""}${s.badge ? ` <span class="badge-restock">${s.badge}</span>` : ""}</p>
           <p class="shade-note">${s.note}</p>
           <div class="buy-row">
             <a class="btn-primary" href="${s.url}" target="_blank" rel="noopener">컬러·재고 보기 →</a>
@@ -685,7 +693,7 @@ function renderLip() {
   document.getElementById("lip-result").innerHTML = `
     <div class="spotlight-top">
       <span class="tag-gold">MATCH RESULT</span>
-      <span class="meta-pill">공홈 12색상 중 11종 판매 중</span>
+      <span class="meta-pill">공홈 12색상 전 컬러 완비</span>
     </div>
     <h2 class="result-title">${rec.title}</h2>
     <p class="result-desc">${rec.desc}</p>
@@ -703,7 +711,7 @@ function renderShadeList() {
       <a class="shade-row" href="${s.url}" target="_blank" rel="noopener">
         <span class="swatch" style="background:${s.color}"></span>
         <span class="shade-row-info">
-          <span class="shade-row-name">${s.code} ${s.name}${s.code === "174" ? ` <span class="rank-top">주문율 TOP</span>` : ""}</span>
+          <span class="shade-row-name">${s.code} ${s.name}${s.code === "174" ? ` <span class="rank-top">주문율 TOP</span>` : ""}${s.badge ? ` <span class="badge-restock">${s.badge}</span>` : ""}</span>
           <span class="shade-row-note">${s.note}</span>
         </span>
         <span class="shade-row-cta">재고 보기 →</span>
