@@ -284,6 +284,27 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 }
 .prod-bottom .btn-sm { flex: 1; }
 
+/* Full shade lineup */
+.shade-list { display: grid; gap: 8px; }
+.shade-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); text-decoration: none; color: var(--ink);
+  transition: transform 0.12s ease, border-color 0.16s ease;
+}
+.shade-row:active { transform: scale(0.985); }
+.shade-row .swatch { flex: 0 0 34px; width: 34px; height: 34px; }
+.shade-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.shade-row-name { font-size: 14px; font-weight: 700; }
+.shade-row-note {
+  font-size: 11.5px; color: var(--ink-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shade-row-cta {
+  flex: 0 0 auto; font-size: 11.5px; font-weight: 700;
+  color: var(--gold); white-space: nowrap;
+}
+
 /* Lip shade cards */
 .shade-card {
   display: flex; align-items: center; gap: 14px; padding: 14px;
@@ -414,6 +435,12 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
     </div>
 
     <div class="spotlight" id="lip-result"></div>
+
+    <div class="catalog-head">
+      <h3>샤넬 립 듀오 라인업 10컬러</h3>
+      <span class="catalog-count">전 컬러 재고 보기</span>
+    </div>
+    <div class="shade-list" id="shade-list"></div>
   </section>
 
   <!-- TAB 3: DIOR COLLECTION -->
@@ -450,31 +477,34 @@ const SET_URL = "https://smartstore.naver.com/itemhotdeal/products/13977426818";
 const OPTION_DUO_URL = "https://smartstore.naver.com/itemhotdeal/products/13852580219";
 
 const SHADES = {
-  "156": { code: "156", name: "댄스", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
-  "69":  { code: "69",  name: "텐더 베이지", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
-  "148": { code: "148", name: "필", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
-  "186": { code: "186", name: "핑크 누드", color: "#C6888A", note: "누구에게나 무난하게 어울리는 호불호 제로 핑크 누드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756052" },
   "174": { code: "174", name: "엔들리스 핑크", color: "#CC6A82", note: "선물 만족도 높은 화사하고 세련된 로즈 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756055" },
+  "186": { code: "186", name: "핑크 누드", color: "#C6888A", note: "누구에게나 무난하게 어울리는 호불호 제로 핑크 누드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756052" },
   "192": { code: "192", name: "코랄핑크", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
-  "176": { code: "176", name: "버닝 레드", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" },
-  "144": { code: "144", name: "무브", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" }
+  "69":  { code: "69",  name: "텐더 베이지", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
+  "40":  { code: "40",  name: "라이트 로즈", color: "#C98A8C", note: "은은하고 맑은 라이트 로즈, 매일 들기 좋은 데일리 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13913950870" },
+  "156": { code: "156", name: "댄스", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
+  "148": { code: "148", name: "필", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
+  "144": { code: "144", name: "무브", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" },
+  "47":  { code: "47",  name: "대어링 레드", color: "#B0242D", note: "당당한 존재감의 클래식 레드, 연말·모임 포인트", url: "https://smartstore.naver.com/itemhotdeal/products/13942410028" },
+  "176": { code: "176", name: "버닝 레드", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" }
 };
+const SHADE_ORDER = ["174", "186", "192", "69", "40", "156", "148", "144", "47", "176"];
 
 const LIP_REC = {
   warm: {
     daily:  { title: "웜톤 청순 데일리 조합", desc: "부담 없는 베이지와 내추럴 누드 톤으로 출근룩·꾸안꾸에 찰떡이에요.", picks: ["69", "186", "148"] },
     bright: { title: "웜톤 화사 생기 조합", desc: "피부 톤을 맑게 밝혀 주는 코랄·코랄핑크 계열이 가장 잘 어울려요.", picks: ["148", "192", "69"] },
-    point:  { title: "웜톤 우아 포인트 조합", desc: "클래식 레드와 깊이 있는 로즈로 모임·연말 룩을 완성해 보세요.", picks: ["176", "144", "148"] }
+    point:  { title: "웜톤 우아 포인트 조합", desc: "당당한 대어링 레드와 클래식 버닝 레드, 생기 코랄로 모임·연말 룩을 완성해 보세요.", picks: ["47", "176", "148"] }
   },
   cool: {
-    daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "186", "174"] },
+    daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "40", "186"] },
     bright: { title: "쿨톤 화사 생기 조합", desc: "화사한 로즈 핑크로 사진이 생기 있게 살아나요.", picks: ["174", "156", "192"] },
-    point:  { title: "쿨톤 우아 포인트 조합", desc: "깊은 로즈 우드와 레드 포인트로 고급스러운 무드를 연출해 보세요.", picks: ["144", "176", "174"] }
+    point:  { title: "쿨톤 우아 포인트 조합", desc: "깊은 로즈 우드와 대어링·버닝 레드 포인트로 고급스러운 무드를 연출해 보세요.", picks: ["144", "47", "176"] }
   },
   neutral: {
-    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 무난한 조합이에요.", picks: ["186", "156", "69"] },
+    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 무난한 조합이에요.", picks: ["186", "69", "40"] },
     bright: { title: "누구에게나 화사한 생기", desc: "웜·쿨 경계 없이 피부를 화사하게 받쳐 주는 컬러예요.", picks: ["174", "148", "192"] },
-    point:  { title: "분위기 있는 포인트 조합", desc: "단아하면서도 확실한 존재감을 주는 로즈·레드 구성이에요.", picks: ["144", "176", "174"] }
+    point:  { title: "분위기 있는 포인트 조합", desc: "대어링 레드와 버닝 레드로 단아하면서도 확실한 연말 포인트를 주는 조합이에요.", picks: ["47", "176", "144"] }
   }
 };
 
@@ -655,6 +685,21 @@ function renderLip() {
   `;
 }
 
+function renderShadeList() {
+  document.getElementById("shade-list").innerHTML = SHADE_ORDER.map(code => {
+    const s = SHADES[code];
+    return `
+      <a class="shade-row" href="${s.url}" target="_blank" rel="noopener">
+        <span class="swatch" style="background:${s.color}"></span>
+        <span class="shade-row-info">
+          <span class="shade-row-name">${s.code} ${s.name}${s.code === "174" ? ` <span class="rank-top">주문율 TOP</span>` : ""}</span>
+          <span class="shade-row-note">${s.note}</span>
+        </span>
+        <span class="shade-row-cta">재고 보기 →</span>
+      </a>`;
+  }).join("");
+}
+
 function renderDior() {
   document.getElementById("dior-grid").innerHTML = DIOR_BEST.map(prodCardHtml).join("");
 }
@@ -699,6 +744,7 @@ renderTabs();
 renderPouchWidget();
 renderCatalog();
 renderLip();
+renderShadeList();
 renderDior();
 </script>
 </body>
