@@ -13,8 +13,9 @@
 
   Chosen: #1 — Alabaster marble & champagne gold boutique magazine.
   Designed to make every tap feel like browsing a curated Chanel & Dior counter:
-  crisp product picks, irresistible one-line hooks, honest sale badges, and instant
-  direct links to Magic Lamp Pro (매직램프로).
+  crisp product picks, irresistible one-line hooks, curated badges, and instant
+  direct links to Magic Lamp Pro (매직램프로). Prices are intentionally hidden:
+  every button guides to color/stock or set/stock check on the Smart Store instead.
   Ground: warm ivory alabaster (#F8F4EE light / #12100E velvet obsidian dark)
   with brushed champagne gold (#A8844A light / #D4B47E dark).
 */
@@ -276,16 +277,11 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   line-height: 1.45;
 }
 .prod-bottom {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; margin-top: auto; padding-top: 10px;
+  display: flex; align-items: center;
+  margin-top: auto; padding-top: 10px;
   border-top: 1px solid var(--line);
 }
-.price-box { display: flex; flex-direction: column; }
-.price-orig {
-  font-size: 11.5px; color: var(--ink-muted);
-  text-decoration: line-through; line-height: 1.2;
-}
-.price-now { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.prod-bottom .btn-sm { flex: 1; }
 
 /* Lip shade cards */
 .shade-card {
@@ -416,7 +412,7 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   </section>
 
   <footer class="foot-note">
-    2026.12.26 기준 매직램프로 판매 중 상품과 실판매가예요. 재고·할인은 실시간으로 달라질 수 있어요.<br>
+    2026.12.26 기준 매직램프로 판매 중 상품이에요. 구성·재고·혜택은 스마트스토어에서 실시간으로 확인할 수 있어요.<br>
     <a href="https://smartstore.naver.com/itemhotdeal" target="_blank" rel="noopener">매직램프로 스마트스토어 전체 보기 →</a>
   </footer>
 </div>
@@ -429,220 +425,21 @@ const POUCHES = [
   { id: "tweed", name: "네이비 원형 트위드", short: "네이비트위드", img: "pouch-tweed.jpg", vibe: "클래식 트위드, 엄마·선생님 선물 추천" },
   { id: "lesbeiges", name: "레 베쥬 스퀘어 캔버스", short: "레베쥬", img: "pouch-lesbeiges.jpg", vibe: "깔끔한 캔버스, 여행·데일리 실용성 최고" },
   { id: "knit", name: "레 조 드 샤넬 니트", short: "니트파우치", img: "pouch-knit.jpg", vibe: "포근한 겨울 감성, 나에게 주는 소장 템" },
-  { id: "whiteflat", name: "화이트 플랫(비닐포장)", short: "화이트플랫", img: "pouch-whiteflat.jpg", vibe: "가볍고 심플한 150,450원 기본 구성" }
+  { id: "whiteflat", name: "화이트 플랫(비닐포장)", short: "화이트플랫", img: "pouch-whiteflat.jpg", vibe: "가볍고 심플한 기본 구성" }
 ];
 
 const SET_URL = "https://smartstore.naver.com/itemhotdeal/products/13977426818";
 const OPTION_DUO_URL = "https://smartstore.naver.com/itemhotdeal/products/13852580219";
 
-const PRODUCTS = [
-  // Featured sets & hand creams
-  {
-    id: "13977426818", brand: "CHANEL", cats: ["set"], price: 150450, orig: 150450, disc: "",
-    name: "루쥬 코코 밤 + 글로스 + 파우치 7종 세트",
-    hook: "립밤·글로스·파우치까지 취향대로 조합! 실패 없는 베스트 선물세트",
-    featured: true, badge: "BEST"
-  },
-  {
-    id: "13959169462", brand: "CHANEL", cats: ["set"], price: 118000, orig: 118000, disc: "",
-    name: "루쥬 코코 밤 + N1 립 앤 치크 밤 세트",
-    hook: "입술과 볼에 맑은 혈색 한 번에! 호불호 적은 홀리데이 선물포장",
-    featured: true, badge: "인기"
-  },
-  {
-    id: "13953910813", brand: "CHANEL", cats: ["set"], price: 199000, orig: 199000, disc: "",
-    name: "루쥬 코코 립글로스 2026 홀리데이 3종 (101251)",
-    hook: "니트 파우치에 한정 817 아우라 포함! 꺼내는 순간 반응 터지는 3종",
-    featured: true, badge: "한정판"
-  },
-  {
-    id: "13945977807", brand: "CHANEL", cats: ["set", "sale"], price: 169200, orig: 188000, disc: "10%",
-    name: "루쥬 코코 이드라 글로스 2종 파우치 세트",
-    hook: "유리알 광택 글로스 2종에 파우치까지 한 번에 담은 데일리 럭셔리",
-    featured: true, badge: "파우치 포함"
-  },
-  {
-    id: "13928589426", brand: "CHANEL", cats: ["hand", "sale"], price: 124800, orig: 160000, disc: "22%",
-    name: "라 크렘 망 핸드크림 홀리데이 한정판",
-    hook: "손끝에서 퍼지는 은은한 샤넬 향! 가장 많이 찾는 국민 고급 핸드크림",
-    featured: true, badge: "22% 특가"
-  },
-  {
-    id: "13300522235", brand: "CHANEL", cats: ["hand", "sale"], price: 152280, orig: 169200, disc: "10%",
-    name: "라 크렘 망 핸드크림 데님 파우치 한정판",
-    hook: "소장 가치 확실한 데님 파우치 에디션, 겨울 선물로 센스 만점",
-    featured: false, badge: "한정 에디션"
-  },
-  // Dior gifts & beauty
-  {
-    id: "13962799748", brand: "DIOR", cats: ["set", "dior"], price: 269000, orig: 269000, disc: "",
-    name: "미스 디올 뷰티 리추얼 세트",
-    hook: "블루밍 부케 50ml + 립 글로우 001 + 글리터 리본 파우치 올인원",
-    featured: true, badge: "DIOR BEST"
-  },
-  {
-    id: "13965204006", brand: "DIOR", cats: ["set", "dior", "hand"], price: 159000, orig: 159000, disc: "",
-    name: "디올 르 밤 & 립 맥시마이저 리본 파우치 세트",
-    hook: "매일 쓰는 멀티 보습 크림과 립 맥시마이저, 실용성 최고 선물",
-    featured: false, badge: "리본 파우치"
-  },
-  {
-    id: "13922165226", brand: "DIOR", cats: ["set", "dior"], price: 140000, orig: 140000, disc: "",
-    name: "디올 내추럴 글로우 리본 파우치 세트",
-    hook: "립 글로우 + 립 맥시마이저 조합, 부담 없이 감동 주는 14만 원대",
-    featured: false, badge: "파우치 포함"
-  },
-  {
-    id: "13942373886", brand: "DIOR", cats: ["dior", "beauty"], price: 179900, orig: 179900, disc: "",
-    name: "디올 어딕트 립스틱·쿠션 케이스 핑크 보우 세트",
-    hook: "가방에서 꺼낼 때마다 시선 집중, 러블리한 핑크 보우 케이스 2종",
-    featured: false, badge: "리본 에디션"
-  },
-  // Chanel beauty & goods
-  {
-    id: "13964450323", brand: "CHANEL", cats: ["beauty", "sale"], price: 94900, orig: 119000, disc: "20%",
-    name: "레 사인 드 샤넬 998 피치 뤼미에르 블러셔",
-    hook: "볼에 복숭아 빛 맑은 광채! 한정판 각인까지 예쁜 10만 원 이하 선물",
-    featured: false, badge: "20% 특가"
-  },
-  {
-    id: "13959218525", brand: "CHANEL", cats: ["beauty"], price: 45000, orig: 45000, disc: "",
-    name: "샤넬 까멜리아 화이트 니트 파우치",
-    hook: "부담 없는 가격에 샤넬 감성 그대로! 가벼운 감사·답례 선물 추천",
-    featured: false, badge: "5만원 이하"
-  },
-  {
-    id: "13941343382", brand: "CHANEL", cats: ["beauty"], price: 72000, orig: 72000, disc: "",
-    name: "N1 레드 까멜리아 립 앤 치크 밤",
-    hook: "입술·볼 멀티로 쓰는 생기 밤, 파우치 속 데일리 필수템",
-    featured: false, badge: "베스트"
-  },
-  {
-    id: "13947272543", brand: "CHANEL", cats: ["beauty"], price: 97000, orig: 97000, disc: "",
-    name: "레 베쥬 오 드 블러셔 15ml",
-    hook: "수분 머금은 듯 맑게 스미는 고급스러운 수채화 발색",
-    featured: false, badge: "데일리"
-  },
-  {
-    id: "9273977785", brand: "CHANEL", cats: ["beauty", "sale"], price: 52500, orig: 70000, disc: "25%",
-    name: "미러 더블 화세트 휴대용 손거울 블랙",
-    hook: "꺼낼 때마다 기분 좋은 클래식 블랙 거울, 선물 성공률 100%",
-    featured: false, badge: "25% 특가"
-  },
-  {
-    id: "13863652073", brand: "CHANEL", cats: ["beauty", "sale"], price: 118560, orig: 152000, disc: "22%",
-    name: "코코마드모아젤 새장 향수 키링 참 한정판",
-    hook: "백꾸 포인트로 딱! 희소성 높은 한정판 샤넬 키링 참",
-    featured: false, badge: "22% 특가"
-  },
-  {
-    id: "13946787087", brand: "CHANEL", cats: ["beauty"], price: 189000, orig: 189000, disc: "",
-    name: "레 뇌프 옹브르 아이섀도우 9구 587",
-    hook: "데일리부터 연말 스모키까지 끝내는 9구 럭셔리 팔레트",
-    featured: false, badge: "9구 팔레트"
-  },
-  {
-    id: "8847778956", brand: "CHANEL", cats: ["beauty", "sale"], price: 174660, orig: 213000, disc: "18%",
-    name: "샤넬 거울 코드컬러·네일파일 한정판",
-    hook: "다시 구하기 힘든 리미티드 컬러 소장템, 센스 있는 기념 선물",
-    featured: false, badge: "18% 특가"
-  },
-  {
-    id: "13948195069", brand: "CHANEL", cats: ["beauty"], price: 238000, orig: 238000, disc: "",
-    name: "N5 스테리 코코 마드모아젤 쉬머링 바디오일 250ml",
-    hook: "은은한 골드 펄과 우아한 잔향, 특별한 날을 위한 바디 오일",
-    featured: false, badge: "한정판"
-  },
-  {
-    id: "13942207987", brand: "CHANEL", cats: ["beauty"], price: 215000, orig: 215000, disc: "",
-    name: "코코 마드모아젤 크러쉬 압솔뤼 오 드 빠르펭",
-    hook: "사랑스럽고 세련된 잔향으로 존재감을 남기는 시그니처 향수",
-    featured: false, badge: "향수"
-  },
-  {
-    id: "13940497182", brand: "CHANEL", cats: ["beauty"], price: 365000, orig: 365000, disc: "",
-    name: "샤넬 홀리데이 오 드 빠르펭 펄스 스프레이",
-    hook: "연말·기념일 주인공을 위한 하이엔드 한정판 향수 기프트",
-    featured: false, badge: "프리미엄"
-  },
-  // More Dior makeup & perfumes
-  {
-    id: "13956242785", brand: "DIOR", cats: ["dior", "beauty"], price: 124000, orig: 124000, disc: "",
-    name: "디올쇼 5 꿀뢰르 네잎클로버 컬렉션 (942·883)",
-    hook: "행운을 담은 네잎클로버 각인, 데일리·포인트 다 되는 5구 팔레트",
-    featured: false, badge: "컬렉션"
-  },
-  {
-    id: "13938585604", brand: "DIOR", cats: ["dior", "beauty"], price: 164000, orig: 164000, disc: "",
-    name: "디올 포에버 글로우 루미나이저 029 프로즌 메달리옹",
-    hook: "피부에 투명한 빛을 얹어 주는 홀리데이 한정 하이라이터",
-    featured: false, badge: "한정판"
-  },
-  {
-    id: "13961183968", brand: "DIOR", cats: ["dior"], price: 79000, orig: 79000, disc: "",
-    name: "미스 디올 블루밍 부케 롤러-펄 20ml",
-    hook: "파우치에 쏙! 가볍게 선물하기 좋은 첫 미스 디올 향수",
-    featured: false, badge: "롤러-펄"
-  },
-  {
-    id: "13961150434", brand: "DIOR", cats: ["dior"], price: 99000, orig: 99000, disc: "",
-    name: "미스 디올 블루밍 부케 EDT 30ml",
-    hook: "호불호 거의 없는 국민 플로럴 향수, 10만 원 미만 완벽 선물",
-    featured: false, badge: "베스트"
-  },
-  {
-    id: "13961159556", brand: "DIOR", cats: ["dior"], price: 171000, orig: 171000, disc: "",
-    name: "미스 디올 블루밍 부케 EDT 50ml",
-    hook: "매일 뿌려도 질리지 않는 가장 사랑받는 블루밍 부케 본품 사이즈",
-    featured: false, badge: "50ml"
-  },
-  {
-    id: "13961235893", brand: "DIOR", cats: ["dior"], price: 94000, orig: 94000, disc: "",
-    name: "미스 디올 오 드 퍼퓸 롤러-펄 20ml",
-    hook: "휴대하며 톡톡, 하루 종일 은은한 로즈 잔향을 챙겨 보세요",
-    featured: false, badge: "롤러-펄"
-  },
-  {
-    id: "13961208872", brand: "DIOR", cats: ["dior"], price: 128000, orig: 128000, disc: "",
-    name: "미스 디올 오 드 퍼퓸 30ml",
-    hook: "달콤하고 우아한 플로럴 부케, 기념일 선물로 실패 없는 선택",
-    featured: false, badge: "EDP 30ml"
-  },
-  {
-    id: "13961217979", brand: "DIOR", cats: ["dior"], price: 212000, orig: 212000, disc: "",
-    name: "미스 디올 오 드 퍼퓸 50ml",
-    hook: "오래 남는 포근한 잔향, 특별한 날을 위한 정석 향수 기프트",
-    featured: false, badge: "EDP 50ml"
-  },
-  {
-    id: "13961280848", brand: "DIOR", cats: ["dior"], price: 99000, orig: 99000, disc: "",
-    name: "미스 디올 퍼퓸 롤러-펄 20ml",
-    hook: "깊고 매혹적인 잔향을 휴대용으로 즐기는 센스 만점 아이템",
-    featured: false, badge: "퍼퓸"
-  },
-  {
-    id: "13961246349", brand: "DIOR", cats: ["dior"], price: 139000, orig: 139000, disc: "",
-    name: "미스 디올 퍼퓸 35ml",
-    hook: "더 깊어진 프루티 플로럴, 존재감 있는 향을 좋아하시는 분께",
-    featured: false, badge: "35ml"
-  },
-  {
-    id: "13961257748", brand: "DIOR", cats: ["dior"], price: 218000, orig: 218000, disc: "",
-    name: "미스 디올 퍼퓸 50ml",
-    hook: "우아하고 진한 여운으로 오래 기억되는 하이엔드 향수 선물",
-    featured: false, badge: "50ml"
-  }
-];
-
 const SHADES = {
-  "156": { code: "156", name: "댄스", price: "85,800원", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
-  "69":  { code: "69",  name: "텐더 베이지", price: "88,000원", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
-  "148": { code: "148", name: "필", price: "91,300원", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
-  "186": { code: "186", name: "핑크 누드", price: "99,000원", color: "#C6888A", note: "누구에게나 무난하게 어울리는 호불호 제로 핑크 누드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756052" },
-  "174": { code: "174", name: "엔들리스 핑크", price: "113,900원", color: "#CC6A82", note: "선물 만족도 높은 화사하고 세련된 로즈 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756055" },
-  "192": { code: "192", name: "코랄핑크", price: "104,500원", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
-  "176": { code: "176", name: "버닝 레드", price: "82,500원", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" },
-  "144": { code: "144", name: "무브", price: "140,000원", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" }
+  "156": { code: "156", name: "댄스", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
+  "69":  { code: "69",  name: "텐더 베이지", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
+  "148": { code: "148", name: "필", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
+  "186": { code: "186", name: "핑크 누드", color: "#C6888A", note: "누구에게나 무난하게 어울리는 호불호 제로 핑크 누드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756052" },
+  "174": { code: "174", name: "엔들리스 핑크", color: "#CC6A82", note: "선물 만족도 높은 화사하고 세련된 로즈 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756055" },
+  "192": { code: "192", name: "코랄핑크", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
+  "176": { code: "176", name: "버닝 레드", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" },
+  "144": { code: "144", name: "무브", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" }
 };
 
 const LIP_REC = {
@@ -672,14 +469,10 @@ const state = {
   mood: localStorage.getItem("lux_mood") || "daily"
 };
 
-function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
-
 function prodCardHtml(p) {
   const url = `https://smartstore.naver.com/itemhotdeal/products/${p.id}`;
-  const saleBadge = p.disc ? `<span class="tag-sale">${p.disc} 할인</span>` : "";
   const badge = p.badge ? `<span class="tag-gold">${p.badge}</span>` : "";
-  const origHtml = p.orig > p.price ? `<span class="price-orig">${fmt(p.orig)}</span>` : "";
-  const priceText = p.id === "13977426818" ? "150,450원~" : fmt(p.price);
+  const cta = p.cta || "컬러·재고 보기 →";
   const thumbSrc = p.thumb || `thumb-${p.id}.jpg`;
   return `
     <article class="prod-card ${p.featured ? "featured" : ""}">
@@ -688,18 +481,13 @@ function prodCardHtml(p) {
         <div>
           <div class="prod-badges">
             <span class="tag-brand">${p.brand}</span>
-            ${saleBadge}
             ${badge}
           </div>
           <h4 class="prod-name">${p.name}</h4>
           <p class="prod-hook">${p.hook}</p>
         </div>
         <div class="prod-bottom">
-          <div class="price-box">
-            ${origHtml}
-            <span class="price-now">${priceText}</span>
-          </div>
-          <a class="btn-sm" href="${url}" target="_blank" rel="noopener">보러 가기 →</a>
+          <a class="btn-sm" href="${url}" target="_blank" rel="noopener">${cta}</a>
         </div>
       </div>
     </article>`;
@@ -730,11 +518,11 @@ function renderPouchWidget() {
         <p class="shade-name" style="font-size:18px;margin-bottom:4px;">${p.name}</p>
         <p class="shade-note" style="font-size:13.5px;margin-bottom:10px;">${p.vibe}</p>
         <div class="gift-meta">
-          <span class="meta-pill">150,450원~</span>
-          <span class="meta-pill">홀리데이 포장 +5,000원</span>
+          <span class="meta-pill">소량 입고 · 재고 확인</span>
+          <span class="meta-pill">홀리데이 선물포장 가능</span>
         </div>
         <div class="buy-row">
-          <a class="btn-primary" href="${SET_URL}" target="_blank" rel="noopener">이 구성으로 구매하기 →</a>
+          <a class="btn-primary" href="${SET_URL}" target="_blank" rel="noopener">구성·재고 확인 →</a>
         </div>
       </div>
     </div>
@@ -752,31 +540,31 @@ function renderPouchWidget() {
 
 const GIFT_BEST = [
   {
-    id: "13928589426", brand: "CHANEL", price: 124800, orig: 160000, disc: "22%",
+    id: "13928589426", brand: "CHANEL",
     name: "라 크렘 망 핸드크림 홀리데이 한정판",
     hook: "손끝에서 퍼지는 은은한 샤넬 향! 가장 많이 찾는 고급 핸드크림",
-    featured: true, badge: "22% 특가"
+    featured: true, badge: "베스트"
   },
   {
-    id: "13953910813", brand: "CHANEL", price: 199000, orig: 199000, disc: "",
+    id: "13953910813", brand: "CHANEL",
     name: "루쥬 코코 립글로스 2026 홀리데이 3종 (101251)",
     hook: "니트 파우치에 한정 817 아우라 포함! 꺼내는 순간 반응 터지는 3종",
-    featured: true, badge: "한정판"
+    featured: true, badge: "한정판", cta: "구성·재고 확인 →"
   },
   {
-    id: "13945977807", brand: "CHANEL", price: 169200, orig: 188000, disc: "10%",
+    id: "13945977807", brand: "CHANEL",
     name: "루쥬 코코 이드라 글로스 2종 파우치 세트",
     hook: "유리알 광택 글로스 2종에 파우치까지 한 번에 담은 데일리 럭셔리",
-    featured: false, badge: "10% 특가"
+    featured: false, badge: "파우치 포함", cta: "구성·재고 확인 →"
   },
   {
-    id: "13959169462", brand: "CHANEL", price: 118000, orig: 118000, disc: "",
+    id: "13959169462", brand: "CHANEL",
     name: "루쥬 코코 밤 + N1 립 앤 치크 밤 세트",
     hook: "입술과 볼에 맑은 혈색 한 번에! 호불호 적은 홀리데이 선물포장",
-    featured: false, badge: "인기"
+    featured: false, badge: "인기", cta: "구성·재고 확인 →"
   },
   {
-    id: "13300522235", brand: "CHANEL", price: 152280, orig: 169200, disc: "10%",
+    id: "13300522235", brand: "CHANEL",
     name: "라 크렘 망 핸드크림 데님 파우치 한정판",
     hook: "소장 가치 확실한 데님 파우치 에디션, 겨울 선물로 센스 만점",
     featured: false, badge: "한정 에디션"
@@ -785,25 +573,25 @@ const GIFT_BEST = [
 
 const DIOR_BEST = [
   {
-    id: "13922165226", brand: "DIOR", price: 140000, orig: 140000, disc: "",
+    id: "13922165226", brand: "DIOR",
     name: "디올 내추럴 글로우 리본 파우치 세트",
-    hook: "립 글로우 + 립 맥시마이저 조합, 부담 없이 감동 주는 14만 원대",
-    featured: true, badge: "립글로우 세트"
+    hook: "립 글로우 + 립 맥시마이저 조합, 부담 없이 감동 주는 선물",
+    featured: true, badge: "립글로우 세트", cta: "구성·재고 확인 →"
   },
   {
-    id: "13965204006", brand: "DIOR", price: 159000, orig: 159000, disc: "",
+    id: "13965204006", brand: "DIOR",
     name: "디올 르 밤 & 립 맥시마이저 리본 파우치 세트",
     hook: "매일 쓰는 멀티 보습 크림과 립 맥시마이저, 실용성 최고 선물",
-    featured: true, badge: "르 밤 세트"
+    featured: true, badge: "르 밤 세트", cta: "구성·재고 확인 →"
   },
   {
-    id: "13962799748", brand: "DIOR", price: 269000, orig: 269000, disc: "",
+    id: "13962799748", brand: "DIOR",
     name: "미스 디올 뷰티 리추얼 향수 세트",
     hook: "블루밍 부케 50ml + 립 글로우 001 + 글리터 리본 파우치 올인원",
-    featured: true, badge: "향수 세트", thumb: "dior-ritual.jpg"
+    featured: true, badge: "향수 세트", thumb: "dior-ritual.jpg", cta: "구성·재고 확인 →"
   },
   {
-    id: "13956242785", brand: "DIOR", price: 124000, orig: 124000, disc: "",
+    id: "13956242785", brand: "DIOR",
     name: "디올쇼 5 꿀뢰르 네잎클로버 컬렉션 (942·883)",
     hook: "행운을 담은 네잎클로버 각인, 데일리·포인트 다 되는 5구 팔레트",
     featured: false, badge: "컬렉션"
@@ -829,7 +617,7 @@ function renderLip() {
           <p class="shade-name">샤넬 루쥬 듀오 ${s.code} ${s.name}</p>
           <p class="shade-note">${s.note}</p>
           <div class="buy-row">
-            <a class="btn-primary" href="${s.url}" target="_blank" rel="noopener">${s.price} · 보러 가기 →</a>
+            <a class="btn-primary" href="${s.url}" target="_blank" rel="noopener">컬러·재고 보기 →</a>
           </div>
         </div>
       </div>`;
