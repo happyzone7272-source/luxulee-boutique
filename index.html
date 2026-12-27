@@ -234,6 +234,13 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   font-family: "Hahmlet", serif; font-size: 17px; margin: 0;
 }
 .catalog-count { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+.catalog-title { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.catalog-badge {
+  display: inline-block; font-size: 11.5px; font-weight: 700;
+  color: var(--gold); background: var(--gold-soft);
+  border: 1px solid var(--gold); border-radius: 999px;
+  padding: 2px 10px; letter-spacing: 0; white-space: nowrap;
+}
 
 .catalog-grid {
   display: grid; grid-template-columns: 1fr; gap: 11px;
@@ -410,9 +417,9 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
       <div class="scroll-pills" aria-label="실제 주문율 TOP 5 컬러">
         <a class="pill-btn active" href="https://smartstore.naver.com/itemhotdeal/products/13876756055" target="_blank" rel="noopener">1위 174 엔들리스 핑크</a>
         <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13876756052" target="_blank" rel="noopener">2위 186 핑크 누드</a>
-        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13876756053" target="_blank" rel="noopener">3위 192 코랄핑크</a>
+        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13913950870" target="_blank" rel="noopener">3위 40 라이트 로즈</a>
         <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13876756056" target="_blank" rel="noopener">4위 69 텐더 베이지</a>
-        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13913950870" target="_blank" rel="noopener">5위 40 라이트 로즈</a>
+        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13893559597" target="_blank" rel="noopener">5위 144 무브</a>
       </div>
     </div>
 
@@ -437,7 +444,10 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
     <div class="spotlight" id="lip-result"></div>
 
     <div class="catalog-head">
-      <h3>샤넬 립 듀오 라인업 10컬러</h3>
+      <div class="catalog-title">
+        <h3>샤넬 립 듀오 라인업 11컬러</h3>
+        <span class="catalog-badge">공홈 12색상 중 11종 보유</span>
+      </div>
       <span class="catalog-count">전 컬러 재고 보기</span>
     </div>
     <div class="shade-list" id="shade-list"></div>
@@ -457,7 +467,7 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   </section>
 
   <footer class="foot-note">
-    2026.12.26 기준 매직램프로 판매 중 상품이에요. 구성·재고·혜택은 스마트스토어에서 실시간으로 확인할 수 있어요.<br>
+    2026.12.27 기준 매직램프로 판매 중 상품이에요. 구성·재고·혜택은 스마트스토어에서 실시간으로 확인할 수 있어요.<br>
     <a href="https://smartstore.naver.com/itemhotdeal" target="_blank" rel="noopener">매직램프로 스마트스토어 전체 보기 →</a>
   </footer>
 </div>
@@ -479,22 +489,23 @@ const OPTION_DUO_URL = "https://smartstore.naver.com/itemhotdeal/products/138525
 const SHADES = {
   "174": { code: "174", name: "엔들리스 핑크", color: "#CC6A82", note: "선물 만족도 높은 화사하고 세련된 로즈 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756055" },
   "186": { code: "186", name: "핑크 누드", color: "#C6888A", note: "누구에게나 무난하게 어울리는 호불호 제로 핑크 누드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756052" },
-  "192": { code: "192", name: "코랄핑크", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
-  "69":  { code: "69",  name: "텐더 베이지", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
   "40":  { code: "40",  name: "라이트 로즈", color: "#C98A8C", note: "은은하고 맑은 라이트 로즈, 매일 들기 좋은 데일리 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13913950870" },
+  "69":  { code: "69",  name: "텐더 베이지", color: "#B87A6D", note: "웜·뉴트럴 모두 실패 없는 분위기 베이지 MLBB", url: "https://smartstore.naver.com/itemhotdeal/products/13876756056" },
+  "144": { code: "144", name: "무브", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" },
+  "192": { code: "192", name: "코랄핑크", color: "#E57778", note: "사랑스러운 과즙감의 화사한 코랄 핑크", url: "https://smartstore.naver.com/itemhotdeal/products/13876756053" },
   "156": { code: "156", name: "댄스", color: "#D47B86", note: "과하지 않은 차분한 핑크로 매일 손이 가는 컬러", url: "https://smartstore.naver.com/itemhotdeal/products/13876756054" },
   "148": { code: "148", name: "필", color: "#DF6F63", note: "얼굴에 형광등 켜 주는 상큼한 코랄 생기", url: "https://smartstore.naver.com/itemhotdeal/products/13919513567" },
-  "144": { code: "144", name: "무브", color: "#A75264", note: "찾는 분 많은 희소 컬러, 깊고 우아한 로즈 우드", url: "https://smartstore.naver.com/itemhotdeal/products/13893559597" },
   "47":  { code: "47",  name: "대어링 레드", color: "#B0242D", note: "당당한 존재감의 클래식 레드, 연말·모임 포인트", url: "https://smartstore.naver.com/itemhotdeal/products/13942410028" },
-  "176": { code: "176", name: "버닝 레드", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" }
+  "176": { code: "176", name: "버닝 레드", color: "#A92B36", note: "연말 모임에 확실한 존재감을 주는 클래식 레드", url: "https://smartstore.naver.com/itemhotdeal/products/13876756057" },
+  "152": { code: "152", name: "쉐이크", color: "#A8543A", note: "따뜻한 브라운 빛이 감도는 시에나 레드, 차분하고 깊이 있는 포인트", url: "https://smartstore.naver.com/itemhotdeal/products/13940931790" }
 };
-const SHADE_ORDER = ["174", "186", "192", "69", "40", "156", "148", "144", "47", "176"];
+const SHADE_ORDER = ["174", "186", "40", "69", "144", "192", "156", "148", "47", "176", "152"];
 
 const LIP_REC = {
   warm: {
     daily:  { title: "웜톤 청순 데일리 조합", desc: "부담 없는 베이지와 내추럴 누드 톤으로 출근룩·꾸안꾸에 찰떡이에요.", picks: ["69", "186", "148"] },
     bright: { title: "웜톤 화사 생기 조합", desc: "피부 톤을 맑게 밝혀 주는 코랄·코랄핑크 계열이 가장 잘 어울려요.", picks: ["148", "192", "69"] },
-    point:  { title: "웜톤 우아 포인트 조합", desc: "당당한 대어링 레드와 클래식 버닝 레드, 생기 코랄로 모임·연말 룩을 완성해 보세요.", picks: ["47", "176", "148"] }
+    point:  { title: "웜톤 우아 포인트 조합", desc: "당당한 대어링 레드와 따뜻한 시에나 레드, 클래식 버닝 레드로 모임·연말 룩을 완성해 보세요.", picks: ["47", "152", "176"] }
   },
   cool: {
     daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "40", "186"] },
@@ -504,7 +515,7 @@ const LIP_REC = {
   neutral: {
     daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 무난한 조합이에요.", picks: ["186", "69", "40"] },
     bright: { title: "누구에게나 화사한 생기", desc: "웜·쿨 경계 없이 피부를 화사하게 받쳐 주는 컬러예요.", picks: ["174", "148", "192"] },
-    point:  { title: "분위기 있는 포인트 조합", desc: "대어링 레드와 버닝 레드로 단아하면서도 확실한 연말 포인트를 주는 조합이에요.", picks: ["47", "176", "144"] }
+    point:  { title: "분위기 있는 포인트 조합", desc: "대어링 레드와 시에나 레드, 깊은 로즈 우드로 단아하면서도 확실한 연말 포인트를 주는 조합이에요.", picks: ["47", "152", "144"] }
   }
 };
 
@@ -674,7 +685,7 @@ function renderLip() {
   document.getElementById("lip-result").innerHTML = `
     <div class="spotlight-top">
       <span class="tag-gold">MATCH RESULT</span>
-      <span class="meta-pill">판매 중인 컬러</span>
+      <span class="meta-pill">공홈 12색상 중 11종 판매 중</span>
     </div>
     <h2 class="result-title">${rec.title}</h2>
     <p class="result-desc">${rec.desc}</p>
