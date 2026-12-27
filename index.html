@@ -285,7 +285,7 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .prod-bottom .btn-sm { flex: 1; }
 
 /* Full shade lineup */
-.shade-list { display: grid; gap: 8px; }
+.shade-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .shade-row {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   border: 1px solid var(--line); border-radius: 14px;
