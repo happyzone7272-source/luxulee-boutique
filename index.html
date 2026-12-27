@@ -146,7 +146,8 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 }
 .scroll-pills::-webkit-scrollbar { display: none; }
 .pill-btn {
-  flex: 0 0 auto; appearance: none;
+  flex: 0 0 auto; appearance: none; display: inline-flex;
+  align-items: center; justify-content: center; text-decoration: none;
   border: 1px solid var(--line); background: var(--surface);
   color: var(--ink); font-family: inherit; font-size: 13px;
   font-weight: 600; min-height: 40px; padding: 0 14px;
@@ -298,6 +299,12 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .shade-info { flex: 1; min-width: 0; }
 .shade-badge { font-size: 11px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
 .shade-name { font-size: 15.5px; font-weight: 700; margin: 0; }
+.rank-top {
+  display: inline-block; vertical-align: middle; margin-left: 4px;
+  font-size: 10.5px; font-weight: 700; color: var(--rose);
+  background: var(--rose-soft); padding: 2px 8px; border-radius: 999px;
+  letter-spacing: 0;
+}
 .shade-note { font-size: 12.5px; color: var(--ink-muted); margin: 2px 0 8px; }
 
 /* Buttons */
@@ -378,6 +385,17 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   <!-- TAB 2: CHANEL LIP MATCH (default 1st tab) -->
   <section class="panel active" id="panel-lip" aria-labelledby="tab-lip">
     <div class="step-block">
+      <div class="step-label"><span class="step-num">TOP 5</span> 실제 주문율 TOP 5 컬러</div>
+      <div class="scroll-pills" aria-label="실제 주문율 TOP 5 컬러">
+        <a class="pill-btn active" href="https://smartstore.naver.com/itemhotdeal/products/13876756055" target="_blank" rel="noopener">1위 174 엔들리스 핑크</a>
+        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13876756052" target="_blank" rel="noopener">2위 186 핑크 누드</a>
+        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13876756053" target="_blank" rel="noopener">3위 192 코랄핑크</a>
+        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13876756056" target="_blank" rel="noopener">4위 69 텐더 베이지</a>
+        <a class="pill-btn" href="https://smartstore.naver.com/itemhotdeal/products/13913950870" target="_blank" rel="noopener">5위 40 라이트 로즈</a>
+      </div>
+    </div>
+
+    <div class="step-block">
       <div class="step-label"><span class="step-num">01</span> 평소 피부 톤은 어느 쪽인가요?</div>
       <div class="choice-grid" id="tone-choices">
         <button type="button" class="chip" data-tone="warm">웜톤<small>골드·피치·코랄</small></button>
@@ -450,12 +468,12 @@ const LIP_REC = {
   },
   cool: {
     daily:  { title: "쿨톤 청순 데일리 조합", desc: "맑고 차분한 핑크 계열로 본연의 입술처럼 자연스럽게 어우러져요.", picks: ["156", "186", "174"] },
-    bright: { title: "쿨톤 화사 생기 조합", desc: "쿨톤 베스트 로즈 핑크로 사진이 화사하게 살아나요.", picks: ["174", "156", "192"] },
+    bright: { title: "쿨톤 화사 생기 조합", desc: "화사한 로즈 핑크로 사진이 생기 있게 살아나요.", picks: ["174", "156", "192"] },
     point:  { title: "쿨톤 우아 포인트 조합", desc: "깊은 로즈 우드와 레드 포인트로 고급스러운 무드를 연출해 보세요.", picks: ["144", "176", "174"] }
   },
   neutral: {
-    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 베스트셀러 조합이에요.", picks: ["186", "156", "69"] },
-    bright: { title: "누구에게나 화사한 생기", desc: "웜·쿨 경계 없이 피부를 화사하게 받쳐 주는 인기 컬러예요.", picks: ["174", "148", "192"] },
+    daily:  { title: "실패 없는 뉴트럴 데일리", desc: "선물용으로도 가장 안전한 호불호 적은 무난한 조합이에요.", picks: ["186", "156", "69"] },
+    bright: { title: "누구에게나 화사한 생기", desc: "웜·쿨 경계 없이 피부를 화사하게 받쳐 주는 컬러예요.", picks: ["174", "148", "192"] },
     point:  { title: "분위기 있는 포인트 조합", desc: "단아하면서도 확실한 존재감을 주는 로즈·레드 구성이에요.", picks: ["144", "176", "174"] }
   }
 };
@@ -613,8 +631,8 @@ function renderLip() {
       <div class="shade-card ${idx === 0 ? "primary" : ""}">
         <div class="swatch" style="background:${s.color}"></div>
         <div class="shade-info">
-          <div class="shade-badge">${idx === 0 ? "1위 추천" : `${idx + 1}순위 추천`}</div>
-          <p class="shade-name">샤넬 루쥬 듀오 ${s.code} ${s.name}</p>
+          <div class="shade-badge">${idx === 0 ? "베스트 매치" : "추천 매치"}</div>
+          <p class="shade-name">샤넬 루쥬 듀오 ${s.code} ${s.name}${s.code === "174" ? ` <span class="rank-top">주문율 TOP</span>` : ""}</p>
           <p class="shade-note">${s.note}</p>
           <div class="buy-row">
             <a class="btn-primary" href="${s.url}" target="_blank" rel="noopener">컬러·재고 보기 →</a>
@@ -626,7 +644,7 @@ function renderLip() {
   document.getElementById("lip-result").innerHTML = `
     <div class="spotlight-top">
       <span class="tag-gold">MATCH RESULT</span>
-      <span class="meta-pill">판매 중 인기 컬러</span>
+      <span class="meta-pill">판매 중인 컬러</span>
     </div>
     <h2 class="result-title">${rec.title}</h2>
     <p class="result-desc">${rec.desc}</p>
