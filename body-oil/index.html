@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>샤넬 홀리데이 바디오일 2종 선택기</title>
+<style>
+/*
+  Design Exploration (off-the-phone):
+  1. 연말 백화점 카운터의 검은 벨벳 트레이와 두 병의 유리 바디오일 (딥블랙·브라스)
+  2. 두 향을 비교하는 종이 시향지 카드가 나란히 놓인 시향 테이블 (샴페인 아이보리·블랙 잉크)
+  3. 샴페인 골드와 로즈 펄 가루가 흩어진 유리 보틀의 단면 (반투명 앰버·로즈 피치)
+
+  Selected Concept:
+  2번 시향 테이블 + 3번 쉬머 컬러 무드.
+  따뜻한 샴페인 아이보리(#F8F4EC) 바탕 위에 선명한 잉크 블랙(#171512) 타이포와
+  N°5의 샴페인 골드(#9E7732), 코코 마드모아젤의 로즈 피치(#B36757) 악센트를 배치한다.
+  (다크 모드에서도 같은 시향 테이블의 조명만 낮춘 에스프레소 블랙 #15120F.)
+  질문 3개는 시향 카드를 고르듯 큰 탭 버튼으로 쌓고,
+  결과는 보틀/선물포장 전환 사진과 나란히 놓인 2종 비교표로 바로 판단하게 한다.
+*/
+:root {
+  --bg: #F8F4EC;
+  --surface: #FFFDF9;
+  --surface-alt: #F1EAE0;
+  --ink: #171512;
+  --ink-soft: #595147;
+  --line: #E0D6C6;
+  --gold: #8E6A28;
+  --gold-bg: #F4EBDA;
+  --rose: #9E5345;
+  --rose-bg: #F7E8E4;
+  --btn-bg: #171512;
+  --btn-ink: #FFFDF9;
+  --radius: 16px;
+  --font-display: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+  --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110E;
+    --surface: #1F1B16;
+    --surface-alt: #2A241D;
+    --ink: #F5EFE6;
+    --ink-soft: #C4B9AA;
+    --line: #3A3229;
+    --gold: #D6B26E;
+    --gold-bg: #322818;
+    --rose: #E09A8C;
+    --rose-bg: #38211C;
+    --btn-bg: #F5EFE6;
+    --btn-ink: #14110E;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 18px 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hero-visual {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  aspect-ratio: 1 / 1;
+  max-height: 440px;
+  width: 100%;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  background: rgba(23, 21, 18, 0.72);
+  backdrop-filter: blur(6px);
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.hero-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #FFFDF9;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.hero-toggle button.active {
+  background: #FFFDF9;
+  color: #171512;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: var(--font-body);
+  font-size: clamp(26px, 5.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.lead {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.fact {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+}
+
+.step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.step-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.step-count {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.q-block {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.q-block:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.q-label {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.q-num {
+  font-family: var(--font-display);
+  margin-right: 6px;
+  color: var(--gold);
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.opt-btn {
+  appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.opt-btn:active { transform: scale(0.99); }
+
+.opt-btn span.hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.opt-btn.selected {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
+}
+
+.opt-btn.selected span.hint {
+  color: var(--btn-ink);
+  opacity: 0.82;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-ghost {
+  appearance: none;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-ghost:active { transform: scale(0.98); }
+
+.result-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.result-card.pick-n5 {
+  border-color: var(--gold);
+}
+
+.result-card.pick-coco {
+  border-color: var(--rose);
+}
+
+.result-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.pick-n5 .result-tag {
+  background: var(--gold-bg);
+  color: var(--gold);
+}
+
+.pick-coco .result-tag {
+  background: var(--rose-bg);
+  color: var(--rose);
+}
+
+.result-empty {
+  padding: 18px 0 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.result-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 1 / 1;
+  margin: 10px 0 14px;
+  background: var(--surface-alt);
+}
+
+.result-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.photo-switch button {
+  appearance: none;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-switch button.active {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
+}
+
+.result-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+
+.result-sub {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.stock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stock-pill {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.stock-pill.low {
+  background: var(--rose-bg);
+  color: var(--rose);
+}
+
+.stock-pill.ok {
+  background: var(--gold-bg);
+  color: var(--gold);
+}
+
+.reason {
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 12px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cta-btn:active { opacity: 0.88; }
+
+.cta-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+.section-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 28px 0 12px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mini-oil {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-oil img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-oil-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.mini-oil-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  margin: 0;
+}
+
+.mini-oil-kr {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mini-oil-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.compare-table th, .compare-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table tr:last-child th,
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-table th {
+  width: 82px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--surface-alt);
+}
+
+.addons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.addon {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.addon img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.addon p {
+  margin: 0;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.footer-box {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.footer-box strong { color: var(--ink); }
+
+@media (min-width: 760px) {
+  .wrap { padding: 32px 28px 0; }
+  .hero { grid-template-columns: 1.05fr 1fr; gap: 32px; }
+  .main-grid { grid-template-columns: 1.08fr 0.92fr; align-items: start; }
+  .result-card { position: sticky; top: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-visual">
+      <img id="heroImg" src="hero-duo.jpg" alt="샤넬 N°5 스테리 바디오일과 코코 마드모아젤 쉬머링 바디오일 패키지">
+      <div class="hero-toggle" role="tablist" aria-label="대표 사진 전환">
+        <button type="button" id="heroBoxBtn" class="active" role="tab" aria-selected="true">선물 박스</button>
+        <button type="button" id="heroBottleBtn" role="tab" aria-selected="false">펄감 보틀</button>
+      </div>
+    </div>
+    <div>
+      <p class="brand-mark">LUXULEE BOUTIQUE · HOLIDAY</p>
+      <h1>샤넬 홀리데이 바디오일,<br>3초 만에 고르기</h1>
+      <p class="lead">N°5 스테리 vs 코코 마드모아젤 쉬머링 250ml.<br>취향 3가지만 고르면 딱 맞는 향과 펄감을 바로 추천해 드려요.</p>
+      <div class="facts">
+        <span class="fact">국내백화점 정품</span>
+        <span class="fact">쇼핑백·리본 선물포장</span>
+        <span class="fact">250ml 한정판</span>
+        <span class="fact">소량 입고 · 재고 확인</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <div class="card">
+      <div class="step-head">
+        <h2 class="step-title">향·펄감 3초 매칭</h2>
+        <span class="step-count" id="stepCount">0 / 3</span>
+      </div>
+
+      <div class="q-block">
+        <p class="q-label"><span class="q-num">01</span>누구를 위한 연말 선물인가요?</p>
+        <div class="opts" data-q="q1">
+          <button type="button" class="opt-btn" data-val="self">나를 위한 연말 보상 <span class="hint">데일리·기분전환</span></button>
+          <button type="button" class="opt-btn" data-val="lover">연인·배우자 선물 <span class="hint">로맨틱·무드</span></button>
+          <button type="button" class="opt-btn" data-val="friend">친구·소중한 지인 선물 <span class="hint">호불호 적은 향</span></button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-label"><span class="q-num">02</span>어떤 향 분위기에 끌리세요?</p>
+        <div class="opts" data-q="q2">
+          <button type="button" class="opt-btn" data-val="classic">클래식·파우더리·포근함 <span class="hint">N°5 무드</span></button>
+          <button type="button" class="opt-btn" data-val="floral">산뜻·우아한 플로럴 <span class="hint">코코 무드</span></button>
+          <button type="button" class="opt-btn" data-val="sensual">달콤하고 세련된 잔향 <span class="hint">코코 무드</span></button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-label"><span class="q-num">03</span>피부 위 펄감은 어느 쪽이 좋아요?</p>
+        <div class="opts" data-q="q3">
+          <button type="button" class="opt-btn" data-val="gold">샴페인 골드 글리터 <span class="hint">고급스러운 빛</span></button>
+          <button type="button" class="opt-btn" data-val="rose">화사한 로즈 핑크 펄 <span class="hint">청순·혈색</span></button>
+        </div>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn-ghost" id="resetBtn">다시 고르기</button>
+      </div>
+    </div>
+
+    <div class="card result-card" id="resultCard">
+      <div id="resultEmpty" class="result-empty">
+        <span class="result-tag">추천 대기 중</span>
+        <p style="margin:6px 0 0;">왼쪽 3가지 질문에서 마음에 드는 답을 눌러 주세요.<br>딱 맞는 바디오일 1종과 선물포장 사진이 바로 나와요.</p>
+      </div>
+
+      <div id="resultBody" style="display:none;">
+        <span class="result-tag" id="resTag">추천 결과</span>
+        <h3 class="result-name" id="resName"></h3>
+        <p class="result-sub" id="resSub"></p>
+        <div class="stock-row" id="resStock"></div>
+
+        <div class="result-media">
+          <img id="resImg" src="n5-bottle.jpg" alt="추천 바디오일 사진">
+        </div>
+        <div class="photo-switch">
+          <button type="button" id="swBottle" class="active">보틀 사진</button>
+          <button type="button" id="swGift">선물포장 컷</button>
+        </div>
+
+        <p class="reason" id="resReason"></p>
+
+        <a class="cta-btn" href="https://smartstore.naver.com/itemhotdeal/products/13948195069" target="_blank" rel="noopener">스마트스토어에서 재고·혜택 확인</a>
+        <p class="cta-note">평일 18:00 이전 주문 시 오늘출발 · 백화점 쇼핑백·리본 포장</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">두 가지 한눈에 비교</h2>
+  <div class="compare-grid">
+    <div class="mini-oil">
+      <img src="n5-bottle.jpg" alt="샤넬 N°5 스테리 바디오일 250ml 보틀">
+      <div class="mini-oil-body">
+        <h3 class="mini-oil-name">N°5</h3>
+        <p class="mini-oil-kr">스테리 바디오일 250ml</p>
+        <p class="mini-oil-meta">골드 쉬머 · 클래식 파우더리</p>
+        <span class="stock-pill ok" style="align-self:flex-start;">소량 보유 (5개)</span>
+      </div>
+    </div>
+    <div class="mini-oil">
+      <img src="coco-bottle.jpg" alt="샤넬 코코 마드모아젤 쉬머링 바디오일 250ml 보틀">
+      <div class="mini-oil-body">
+        <h3 class="mini-oil-name">COCO</h3>
+        <p class="mini-oil-kr">코코 마드모아젤 250ml</p>
+        <p class="mini-oil-meta">로즈 피치 펄 · 산뜻 플로럴</p>
+        <span class="stock-pill low" style="align-self:flex-start;">마지막 1개 · 품절 임박</span>
+      </div>
+    </div>
+  </div>
+
+  <table class="compare-table" aria-label="샤넬 바디오일 2종 비교표">
+    <tr>
+      <th>향 분위기</th>
+      <td><strong>N°5</strong> 포근하고 클래식한 알데하이드·파우더리<br><strong>COCO</strong> 세련되고 상큼한 시트러스·플로럴</td>
+    </tr>
+    <tr>
+      <th>펄·빛감</th>
+      <td><strong>N°5</strong> 샴페인 골드 글리터, 연말 파티·드레스 무드<br><strong>COCO</strong> 은은한 로즈 핑크 펄, 쇄골·팔 데일리 광채</td>
+    </tr>
+    <tr>
+      <th>추천 대상</th>
+      <td><strong>N°5</strong> 샤넬 시그니처를 좋아하는 분, 격식 있는 선물<br><strong>COCO</strong> 첫 샤넬 바디오일, 화사하고 여성스러운 취향</td>
+    </tr>
+    <tr>
+      <th>구성·용량</th>
+      <td>250ml 유리 보틀 · 국내백화점 쇼핑백·리본 포장</td>
+    </tr>
+  </table>
+
+  <h2 class="section-title">함께 챙기기 좋은 미니 향수</h2>
+  <div class="addons">
+    <div class="addon">
+      <img src="mini-n5.jpg" alt="샤넬 N°5 미니 향수 1.5ml">
+      <p>N°5 1.5ml</p>
+    </div>
+    <div class="addon">
+      <img src="mini-coco.jpg" alt="샤넬 코코 마드모아젤 미니 향수 1.5ml">
+      <p>코코 1.5ml</p>
+    </div>
+    <div class="addon">
+      <img src="mini-n5-holiday.jpg" alt="샤넬 N°5 홀리데이 미니어처">
+      <p>N°5 홀리데이</p>
+    </div>
+  </div>
+
+  <div class="footer-box">
+    <strong>재고 안내 (2026.12.28 기준)</strong><br>
+    N°5 스테리 5개 · 코코 마드모아젤 1개 남아 있어요. 한정판 특성상 품절 후 재입고가 어려울 수 있어 최신 수량은 상품 페이지에서 확인해 주세요.
+  </div>
+</div>
+
+<script>
+(function() {
+  var KEYS = { q1: 'bo_q1', q2: 'bo_q2', q3: 'bo_q3' };
+  var state = { q1: '', q2: '', q3: '' };
+  var currentPick = '';
+  var photoMode = 'bottle';
+
+  var PRODUCTS = {
+    n5: {
+      tag: '당신에게 추천 · N°5 스테리',
+      name: 'N°5 The Starry Body Oil',
+      sub: '샤넬 N°5 스테리 바디오일 250ml',
+      stockText: '소량 보유 (5개)',
+      stockClass: 'ok',
+      bottle: 'n5-bottle.jpg',
+      gift: 'n5-gift.jpg',
+      baseReason: '클래식하고 포근한 N°5 특유의 잔향에 샴페인 골드 쉬머가 더해져, 연말 무드와 격식 있는 선물에 특히 잘 어울려요.'
+    },
+    coco: {
+      tag: '당신에게 추천 · 코코 마드모아젤',
+      name: 'Coco Mademoiselle Shimmering',
+      sub: '샤넬 코코 마드모아젤 쉬머링 바디오일 250ml',
+      stockText: '마지막 1개 · 품절 임박',
+      stockClass: 'low',
+      bottle: 'coco-bottle.jpg',
+      gift: 'coco-gift.jpg',
+      baseReason: '산뜻하고 우아한 플로럴 향에 화사한 로즈 핑크 펄이 감돌아, 피부 톤을 밝고 부드럽게 연출하고 싶은 분께 딱이에요.'
+    }
+  };
+
+  function safeGet(k) {
+    try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+  }
+  function safeSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function safeDel(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+
+  // Hero toggle
+  var heroImg = document.getElementById('heroImg');
+  var heroBoxBtn = document.getElementById('heroBoxBtn');
+  var heroBottleBtn = document.getElementById('heroBottleBtn');
+  heroBoxBtn.addEventListener('click', function() {
+    heroImg.src = 'hero-duo.jpg';
+    heroBoxBtn.classList.add('active'); heroBoxBtn.setAttribute('aria-selected', 'true');
+    heroBottleBtn.classList.remove('active'); heroBottleBtn.setAttribute('aria-selected', 'false');
+  });
+  heroBottleBtn.addEventListener('click', function() {
+    heroImg.src = 'duo-bottles.jpg';
+    heroBottleBtn.classList.add('active'); heroBottleBtn.setAttribute('aria-selected', 'true');
+    heroBoxBtn.classList.remove('active'); heroBoxBtn.setAttribute('aria-selected', 'false');
+  });
+
+  function calcPick() {
+    var n5 = 0, coco = 0;
+    if (state.q1 === 'self') coco += 1;
+    if (state.q1 === 'lover') coco += 1;
+    if (state.q1 === 'friend') n5 += 1;
+
+    if (state.q2 === 'classic') n5 += 2;
+    if (state.q2 === 'floral') coco += 2;
+    if (state.q2 === 'sensual') coco += 2;
+
+    if (state.q3 === 'gold') n5 += 2;
+    if (state.q3 === 'rose') coco += 2;
+
+    return n5 >= coco ? 'n5' : 'coco';
+  }
+
+  function reasonText(pick) {
+    var p = PRODUCTS[pick];
+    var parts = [];
+    if (state.q1 === 'self') parts.push('나를 위한 연말 보상');
+    if (state.q1 === 'lover') parts.push('연인·배우자 선물');
+    if (state.q1 === 'friend') parts.push('친구·지인 선물');
+    if (state.q2 === 'classic') parts.push('클래식·포근한 무드');
+    if (state.q2 === 'floral') parts.push('산뜻한 플로럴');
+    if (state.q2 === 'sensual') parts.push('세련된 잔향');
+    if (state.q3 === 'gold') parts.push('골드 글리터');
+    if (state.q3 === 'rose') parts.push('로즈 핑크 펄');
+    return '고르신 [' + parts.join(' · ') + '] 조합에는 이 제품이 더 잘 맞아요. ' + p.baseReason;
+  }
+
+  function render() {
+    var count = (state.q1 ? 1 : 0) + (state.q2 ? 1 : 0) + (state.q3 ? 1 : 0);
+    document.getElementById('stepCount').textContent = count + ' / 3';
+
+    ['q1', 'q2', 'q3'].forEach(function(q) {
+      var group = document.querySelector('.opts[data-q="' + q + '"]');
+      if (!group) return;
+      group.querySelectorAll('.opt-btn').forEach(function(btn) {
+        btn.classList.toggle('selected', btn.dataset.val === state[q]);
+      });
+    });
+
+    var card = document.getElementById('resultCard');
+    var empty = document.getElementById('resultEmpty');
+    var body = document.getElementById('resultBody');
+
+    if (count < 3) {
+      card.classList.remove('pick-n5', 'pick-coco');
+      empty.style.display = 'block';
+      body.style.display = 'none';
+      return;
+    }
+
+    currentPick = calcPick();
+    var p = PRODUCTS[currentPick];
+    card.classList.remove('pick-n5', 'pick-coco');
+    card.classList.add(currentPick === 'n5' ? 'pick-n5' : 'pick-coco');
+
+    document.getElementById('resTag').textContent = p.tag;
+    document.getElementById('resName').textContent = p.name;
+    document.getElementById('resSub').textContent = p.sub;
+    document.getElementById('resStock').innerHTML =
+      '<span class="stock-pill ' + p.stockClass + '">' + p.stockText + '</span>' +
+      '<span class="fact">오늘출발 · 선물포장</span>';
+    document.getElementById('resImg').src = photoMode === 'gift' ? p.gift : p.bottle;
+    document.getElementById('resImg').alt = p.sub + (photoMode === 'gift' ? ' 선물포장' : ' 보틀');
+    document.getElementById('swBottle').classList.toggle('active', photoMode === 'bottle');
+    document.getElementById('swGift').classList.toggle('active', photoMode === 'gift');
+    document.getElementById('resReason').textContent = reasonText(currentPick);
+
+    empty.style.display = 'none';
+    body.style.display = 'block';
+  }
+
+  document.querySelectorAll('.opts').forEach(function(group) {
+    var q = group.dataset.q;
+    group.querySelectorAll('.opt-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        state[q] = btn.dataset.val;
+        safeSet(KEYS[q], state[q]);
+        render();
+      });
+    });
+  });
+
+  document.getElementById('swBottle').addEventListener('click', function() {
+    photoMode = 'bottle';
+    render();
+  });
+  document.getElementById('swGift').addEventListener('click', function() {
+    photoMode = 'gift';
+    render();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function() {
+    state = { q1: '', q2: '', q3: '' };
+    photoMode = 'bottle';
+    safeDel(KEYS.q1); safeDel(KEYS.q2); safeDel(KEYS.q3);
+    render();
+  });
+
+  // Restore saved choices (without writing defaults on load)
+  state.q1 = safeGet(KEYS.q1);
+  state.q2 = safeGet(KEYS.q2);
+  state.q3 = safeGet(KEYS.q3);
+  render();
+})();
+</script>
+</body>
+</html>
