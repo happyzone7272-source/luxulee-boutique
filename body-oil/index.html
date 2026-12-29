@@ -685,7 +685,7 @@ h1 {
         <h3 class="mini-oil-name">COCO</h3>
         <p class="mini-oil-kr">코코 마드모아젤 250ml</p>
         <p class="mini-oil-meta">로즈 피치 펄 · 산뜻 플로럴</p>
-        <span class="stock-pill low" style="align-self:flex-start;">마지막 1개 · 품절 임박</span>
+        <span class="stock-pill low" style="align-self:flex-start;">일시 품절 · 재입고 알림</span>
       </div>
     </div>
   </div>
@@ -726,8 +726,8 @@ h1 {
   </div>
 
   <div class="footer-box">
-    <strong>재고 안내 (2026.12.28 기준)</strong><br>
-    N°5 스테리 5개 · 코코 마드모아젤 1개 남아 있어요. 한정판 특성상 품절 후 재입고가 어려울 수 있어 최신 수량은 상품 페이지에서 확인해 주세요.
+    <strong>재고 안내 (2026.12.29 기준)</strong><br>
+    N°5 스테리 5개 보유 · 코코 마드모아젤 일시 품절(재입고 알림·톡톡 문의 가능). 한정판 특성상 품절 후 재입고 일정이 변동될 수 있어 최신 수량은 상품 페이지에서 확인해 주세요.
   </div>
 </div>
 
@@ -753,7 +753,7 @@ h1 {
       tag: '당신에게 추천 · 코코 마드모아젤',
       name: 'Coco Mademoiselle Shimmering',
       sub: '샤넬 코코 마드모아젤 쉬머링 바디오일 250ml',
-      stockText: '마지막 1개 · 품절 임박',
+      stockText: '일시 품절 · 재입고 알림',
       stockClass: 'low',
       bottle: 'coco-bottle.jpg',
       gift: 'coco-gift.jpg',
@@ -849,7 +849,11 @@ h1 {
     document.getElementById('resSub').textContent = p.sub;
     document.getElementById('resStock').innerHTML =
       '<span class="stock-pill ' + p.stockClass + '">' + p.stockText + '</span>' +
-      '<span class="fact">오늘출발 · 선물포장</span>';
+      '<span class="fact">' + (currentPick === 'coco' ? '재입고 알림 · 톡톡 문의' : '오늘출발 · 선물포장') + '</span>';
+    var ctaBtn = document.querySelector('.cta-btn');
+    var ctaNote = document.querySelector('.cta-note');
+    if (ctaBtn) ctaBtn.textContent = currentPick === 'coco' ? '스토어에서 재입고 문의·알림' : '스마트스토어에서 재고·혜택 확인';
+    if (ctaNote) ctaNote.textContent = currentPick === 'coco' ? '상품 페이지에서 재입고 알림·톡톡 문의를 남기실 수 있어요' : '평일 18:00 이전 주문 시 오늘출발 · 백화점 쇼핑백·리본 포장';
     document.getElementById('resImg').src = photoMode === 'gift' ? p.gift : p.bottle;
     document.getElementById('resImg').alt = p.sub + (photoMode === 'gift' ? ' 선물포장' : ' 보틀');
     document.getElementById('swBottle').classList.toggle('active', photoMode === 'bottle');
