@@ -212,6 +212,19 @@
     object-fit: cover;
     display: block;
   }
+  .img-note {
+    display: none;
+    margin: 8px 0 0;
+    padding: 8px 11px;
+    border-left: 3px solid var(--n5-accent);
+    border-radius: 0 10px 10px 0;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .img-note.show { display: block; }
   .img-tabs {
     display: flex;
     gap: 6px;
@@ -463,6 +476,7 @@
         <div class="result-img-box">
           <img id="resImg" src="n5-spray.jpg" alt="추천 샤넬 펄스 스프레이">
         </div>
+        <p class="img-note" id="imgNote">사진 속 참(키링)은 별도 판매이며 패키지 구성에 미포함</p>
         <div class="img-tabs" id="imgTabs"></div>
       </div>
       <div>
@@ -722,6 +736,7 @@ function render() {
   const imgObj = it.images[state.imgIdx] || it.images[0];
   document.getElementById('resImg').src = imgObj.src;
   document.getElementById('resImg').alt = it.title + ' ' + imgObj.label;
+  document.getElementById('imgNote').classList.toggle('show', pick.id === 'n5' && imgObj.src === 'holiday-pkg.jpg');
 
   const tabs = document.getElementById('imgTabs');
   tabs.innerHTML = it.images.map((im, i) => `
