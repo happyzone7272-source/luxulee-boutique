@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://happyzone7272-source.github.io/luxulee-boutique/sitemap.xml
